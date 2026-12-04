@@ -129,6 +129,7 @@ class BUA_Authentication
                 strtotime($expiry)
             );
             $message .= ' ' . sprintf(
+                /* translators: %s: date and time when the account will be unblocked. */
                 __('Your account will be unblocked on %s.', 'block-user-account'),
                 $formatted_date
             );
@@ -236,7 +237,7 @@ class BUA_Authentication
 
         if ($user_id && get_user_meta($user_id, 'user_status', true) === 'deactive') {
             wp_logout();
-            wp_redirect(wp_login_url());
+            wp_safe_redirect(wp_login_url());
             exit;
         }
     }

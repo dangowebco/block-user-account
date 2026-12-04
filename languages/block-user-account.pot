@@ -1,0 +1,1045 @@
+#, fuzzy
+msgid ""
+msgstr ""
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+"Project-Id-Version: Belaka - Block User Account\n"
+"POT-Creation-Date: 2026-12-05 02:25+0330\n"
+"PO-Revision-Date: 2026-12-05 02:25+0330\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 2.2\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: block-user-account.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.js\n"
+
+#: admin/class-admin-menu.php:34
+msgid "Block User Account Settings"
+msgstr ""
+
+#: admin/class-admin-menu.php:35
+msgid "Block User Account"
+msgstr ""
+
+#: admin/class-admin-menu.php:75 block-user-account.php:245
+#: includes/class-authentication.php:121
+msgid ""
+"Your account has been temporarily disabled. Please contact the administrator."
+msgstr ""
+
+#: admin/class-admin-menu.php:90
+msgid "User Notifications"
+msgstr ""
+
+#: admin/class-admin-menu.php:92
+msgid "Email to Users"
+msgstr ""
+
+#: admin/class-admin-menu.php:93
+msgid "Send email to users when their account is blocked or unblocked."
+msgstr ""
+
+#: admin/class-admin-menu.php:97
+msgid "Email to Admin"
+msgstr ""
+
+#: admin/class-admin-menu.php:98
+msgid "Notify administrator when a user is blocked or unblocked."
+msgstr ""
+
+#: admin/class-admin-menu.php:102
+msgid "Daily Summary"
+msgstr ""
+
+#: admin/class-admin-menu.php:103
+msgid "Receive daily email summary of blocking activities."
+msgstr ""
+
+#: admin/class-admin-menu.php:107 admin/class-admin-menu.php:419
+msgid "Weekly Summary"
+msgstr ""
+
+#: admin/class-admin-menu.php:108
+msgid "Receive weekly email summary of blocking activities."
+msgstr ""
+
+#: admin/class-admin-menu.php:113
+msgid "Default Block Message"
+msgstr ""
+
+#: admin/class-admin-menu.php:115
+msgid ""
+"Default message shown to users when blocked. Can be overridden per user."
+msgstr ""
+
+#: admin/class-admin-menu.php:117
+msgid "Auto Unblock"
+msgstr ""
+
+#: admin/class-admin-menu.php:119
+msgid "Automatic Unblock"
+msgstr ""
+
+#: admin/class-admin-menu.php:120
+msgid "Automatically unblock users when their block period expires."
+msgstr ""
+
+#: admin/class-admin-menu.php:125
+msgid "Activity Log"
+msgstr ""
+
+#: admin/class-admin-menu.php:127
+msgid "Enable Logging"
+msgstr ""
+
+#: admin/class-admin-menu.php:128
+msgid "Log all blocking and unblocking activities."
+msgstr ""
+
+#: admin/class-admin-menu.php:130
+msgid "Log Retention"
+msgstr ""
+
+#: admin/class-admin-menu.php:132
+msgid "Days to keep activity logs before automatic cleanup."
+msgstr ""
+
+#: admin/class-admin-menu.php:145
+msgid "You do not have sufficient permissions to access this page."
+msgstr ""
+
+#: admin/class-admin-menu.php:159
+msgid "Manage blocking settings, view statistics, and use tools"
+msgstr ""
+
+#: admin/class-admin-menu.php:167 admin/class-user-profile.php:656
+#: block-user-account.php:204
+msgid "Settings"
+msgstr ""
+
+#: admin/class-admin-menu.php:172
+msgid "Statistics"
+msgstr ""
+
+#: admin/class-admin-menu.php:177
+msgid "Tools"
+msgstr ""
+
+#: admin/class-admin-menu.php:207
+msgid "Save All Settings"
+msgstr ""
+
+#: admin/class-admin-menu.php:229 includes/class-cron-jobs.php:438
+msgid "Currently Blocked"
+msgstr ""
+
+#: admin/class-admin-menu.php:236
+msgid "Blocked This Month"
+msgstr ""
+
+#: admin/class-admin-menu.php:243
+msgid "Unblocked This Month"
+msgstr ""
+
+#: admin/class-admin-menu.php:250 includes/class-cron-jobs.php:465
+#: includes/class-logger.php:383
+msgid "Auto Unblocked"
+msgstr ""
+
+#: admin/class-admin-menu.php:257 includes/class-cron-jobs.php:472
+msgid "Failed Attempts"
+msgstr ""
+
+#: admin/class-admin-menu.php:264 admin/class-user-profile.php:557
+msgid "Total Logs"
+msgstr ""
+
+#: admin/class-admin-menu.php:273 includes/class-cron-jobs.php:498
+msgid "Recent Activities"
+msgstr ""
+
+#: admin/class-admin-menu.php:279
+msgid "User"
+msgstr ""
+
+#: admin/class-admin-menu.php:280
+msgid "Action"
+msgstr ""
+
+#: admin/class-admin-menu.php:281
+msgid "Admin"
+msgstr ""
+
+#: admin/class-admin-menu.php:282
+msgid "Date"
+msgstr ""
+
+#: admin/class-admin-menu.php:299 admin/class-user-list.php:221
+#: admin/class-user-profile.php:134 admin/class-user-profile.php:616
+#: includes/class-cron-jobs.php:502 includes/class-logger.php:208
+msgid "Unknown"
+msgstr ""
+
+#: admin/class-admin-menu.php:303 admin/class-user-profile.php:322
+#: includes/class-email-notifications.php:230
+#: includes/class-email-notifications.php:374
+msgid "System"
+msgstr ""
+
+#: admin/class-admin-menu.php:304 admin/class-user-profile.php:329
+#: admin/class-user-profile.php:632 includes/class-cron-jobs.php:508
+msgid "ago"
+msgstr ""
+
+#: admin/class-admin-menu.php:325 admin/class-admin-menu.php:404
+msgid "Check Expired Blocks"
+msgstr ""
+
+#: admin/class-admin-menu.php:328
+msgid "Manually check and unblock users whose block period has expired."
+msgstr ""
+
+#: admin/class-admin-menu.php:333
+msgid "Run Check Now"
+msgstr ""
+
+#: admin/class-admin-menu.php:342 admin/class-admin-menu.php:414
+msgid "Clean Old Logs"
+msgstr ""
+
+#: admin/class-admin-menu.php:345
+msgid "Delete activity logs older than the retention period."
+msgstr ""
+
+#: admin/class-admin-menu.php:349
+msgid "Are you sure you want to delete old logs?"
+msgstr ""
+
+#: admin/class-admin-menu.php:351
+msgid "Clean Logs"
+msgstr ""
+
+#: admin/class-admin-menu.php:360
+msgid "Export Logs"
+msgstr ""
+
+#: admin/class-admin-menu.php:363
+msgid "Download all activity logs as a CSV file."
+msgstr ""
+
+#: admin/class-admin-menu.php:366
+msgid "Export CSV"
+msgstr ""
+
+#: admin/class-admin-menu.php:374
+msgid "Test Email"
+msgstr ""
+
+#: admin/class-admin-menu.php:377
+msgid "Send a test email to verify email configuration."
+msgstr ""
+
+#: admin/class-admin-menu.php:382
+msgid "Send Test Email"
+msgstr ""
+
+#: admin/class-admin-menu.php:391
+msgid "Scheduled Tasks"
+msgstr ""
+
+#: admin/class-admin-menu.php:397
+msgid "Task"
+msgstr ""
+
+#: admin/class-admin-menu.php:398
+msgid "Next Run"
+msgstr ""
+
+#: admin/class-admin-menu.php:399 admin/class-user-list.php:46
+msgid "Status"
+msgstr ""
+
+#: admin/class-admin-menu.php:406 admin/class-admin-menu.php:411
+#: admin/class-admin-menu.php:416 admin/class-admin-menu.php:421
+#: admin/class-user-list.php:102 admin/class-user-profile.php:73
+#: admin/class-user-profile.php:443
+msgid "Active"
+msgstr ""
+
+#: admin/class-admin-menu.php:409
+msgid "Daily Report"
+msgstr ""
+
+#: admin/class-admin-menu.php:411 admin/class-admin-menu.php:421
+msgid "Disabled"
+msgstr ""
+
+#: admin/class-admin-menu.php:443
+msgid "Expired blocks check completed."
+msgstr ""
+
+#. translators: %d: number of deleted log entries.
+#: admin/class-admin-menu.php:451
+#, php-format
+msgid "%d old log entries deleted."
+msgstr ""
+
+#: admin/class-admin-menu.php:459
+msgid "Test email sent successfully!"
+msgstr ""
+
+#: admin/class-admin-menu.php:461
+msgid "Failed to send test email."
+msgstr ""
+
+#: admin/class-admin-menu.php:526
+msgid "days"
+msgstr ""
+
+#: admin/class-admin-menu.php:538
+msgid "Email Notifications"
+msgstr ""
+
+#: admin/class-admin-menu.php:542
+msgid "General Settings"
+msgstr ""
+
+#: admin/class-admin-menu.php:546
+msgid "Activity Logs"
+msgstr ""
+
+#: admin/class-bulk-actions.php:40
+msgid "Block Users (Permanent)"
+msgstr ""
+
+#: admin/class-bulk-actions.php:41
+msgid "Block Users (30 Days)"
+msgstr ""
+
+#: admin/class-bulk-actions.php:42
+msgid "Block Users (7 Days)"
+msgstr ""
+
+#: admin/class-bulk-actions.php:43
+msgid "Block Users (1 Day)"
+msgstr ""
+
+#: admin/class-bulk-actions.php:44
+msgid "Unblock Users"
+msgstr ""
+
+#: admin/class-bulk-actions.php:60
+msgid "You do not have permission to perform this action."
+msgstr ""
+
+#. translators: %d: number of users.
+#: admin/class-bulk-actions.php:273
+#, php-format
+msgid "%d user(s) permanently blocked."
+msgstr ""
+
+#. translators: %d: number of users.
+#: admin/class-bulk-actions.php:275
+#, php-format
+msgid "%d user(s) blocked for 30 days."
+msgstr ""
+
+#. translators: %d: number of users.
+#: admin/class-bulk-actions.php:277
+#, php-format
+msgid "%d user(s) blocked for 7 days."
+msgstr ""
+
+#. translators: %d: number of users.
+#: admin/class-bulk-actions.php:279
+#, php-format
+msgid "%d user(s) blocked for 1 day."
+msgstr ""
+
+#. translators: %d: number of users.
+#: admin/class-bulk-actions.php:281 includes/class-block-manager.php:204
+#, php-format
+msgid "%d user(s) unblocked successfully."
+msgstr ""
+
+#. translators: %d: number of users.
+#: admin/class-bulk-actions.php:294
+#, php-format
+msgid "%d user(s) skipped."
+msgstr ""
+
+#. translators: %d: number of users.
+#: admin/class-bulk-actions.php:303
+#, php-format
+msgid "%d user(s) failed to process."
+msgstr ""
+
+#: admin/class-bulk-actions.php:341 admin/class-bulk-actions.php:417
+msgid "Please select at least one user."
+msgstr ""
+
+#. translators: %d: number of users.
+#: admin/class-bulk-actions.php:348
+#, php-format
+msgid ""
+"Are you sure you want to permanently block %d user(s)? They will not be able "
+"to login until manually unblocked."
+msgstr ""
+
+#. translators: %d: number of users.
+#: admin/class-bulk-actions.php:352 admin/class-bulk-actions.php:421
+#, php-format
+msgid "Are you sure you want to block %d user(s) for 30 days?"
+msgstr ""
+
+#. translators: %d: number of users.
+#: admin/class-bulk-actions.php:356 admin/class-bulk-actions.php:423
+#, php-format
+msgid "Are you sure you want to block %d user(s) for 7 days?"
+msgstr ""
+
+#. translators: %d: number of users.
+#: admin/class-bulk-actions.php:360 admin/class-bulk-actions.php:425
+#, php-format
+msgid "Are you sure you want to block %d user(s) for 1 day?"
+msgstr ""
+
+#. translators: %d: number of users.
+#: admin/class-bulk-actions.php:364 admin/class-bulk-actions.php:427
+#, php-format
+msgid "Are you sure you want to unblock %d user(s)?"
+msgstr ""
+
+#. translators: %d: number of users.
+#: admin/class-bulk-actions.php:419
+#, php-format
+msgid "Are you sure you want to permanently block %d user(s)?"
+msgstr ""
+
+#: admin/class-bulk-actions.php:428
+msgid "Processing bulk action..."
+msgstr ""
+
+#: admin/class-user-list.php:47 admin/class-user-profile.php:81
+msgid "Block Reason"
+msgstr ""
+
+#: admin/class-user-list.php:48
+msgid "Block Expiry"
+msgstr ""
+
+#: admin/class-user-list.php:49
+msgid "Blocked By"
+msgstr ""
+
+#: admin/class-user-list.php:98 admin/class-user-profile.php:70
+#: admin/class-user-profile.php:435 includes/class-logger.php:376
+msgid "Blocked"
+msgstr ""
+
+#: admin/class-user-list.php:130
+msgid "No reason provided"
+msgstr ""
+
+#: admin/class-user-list.php:158 admin/class-user-profile.php:102
+#: admin/class-user-profile.php:189
+msgid "Permanent"
+msgstr ""
+
+#: admin/class-user-list.php:165
+msgid "Expired"
+msgstr ""
+
+#. translators: %d: number of days.
+#: admin/class-user-list.php:175 admin/class-user-profile.php:588
+#, php-format
+msgid "%d days"
+msgstr ""
+
+#. translators: %d: number of hours.
+#: admin/class-user-list.php:181 admin/class-user-profile.php:179
+#: admin/class-user-profile.php:581
+#, php-format
+msgid "%d hours"
+msgstr ""
+
+#: admin/class-user-list.php:185
+msgid "Less than 1 hour"
+msgstr ""
+
+#: admin/class-user-list.php:227
+msgid "Deleted User"
+msgstr ""
+
+#: admin/class-user-list.php:264
+msgid "All Account Statuses"
+msgstr ""
+
+#: admin/class-user-list.php:266
+msgid "Active Accounts"
+msgstr ""
+
+#: admin/class-user-list.php:269
+msgid "Blocked Accounts"
+msgstr ""
+
+#: admin/class-user-list.php:272
+msgid "Permanently Blocked"
+msgstr ""
+
+#: admin/class-user-list.php:275 includes/class-logger.php:382
+msgid "Temporarily Blocked"
+msgstr ""
+
+#: admin/class-user-list.php:278
+msgid "Expired Blocks"
+msgstr ""
+
+#: admin/class-user-list.php:281
+msgid "Filter"
+msgstr ""
+
+#: admin/class-user-list.php:405 includes/class-block-manager.php:171
+msgid "Unblock"
+msgstr ""
+
+#: admin/class-user-list.php:412 includes/class-block-manager.php:180
+msgid "Block"
+msgstr ""
+
+#: admin/class-user-list.php:449 includes/class-block-manager.php:129
+msgid "Are you sure you want to block this user?"
+msgstr ""
+
+#: admin/class-user-list.php:450 includes/class-block-manager.php:130
+msgid "Are you sure you want to unblock this user?"
+msgstr ""
+
+#: admin/class-user-list.php:451 includes/class-block-manager.php:131
+msgid "An error occurred. Please try again."
+msgstr ""
+
+#: admin/class-user-profile.php:51
+msgid "Account Blocking Management"
+msgstr ""
+
+#: admin/class-user-profile.php:56
+msgid "Account Status"
+msgstr ""
+
+#: admin/class-user-profile.php:88
+msgid "Enter the reason for blocking this user..."
+msgstr ""
+
+#: admin/class-user-profile.php:90
+msgid ""
+"This message will be shown to the user when they try to login. Leave empty "
+"to use the default message."
+msgstr ""
+
+#: admin/class-user-profile.php:97
+msgid "Block Duration"
+msgstr ""
+
+#: admin/class-user-profile.php:105
+msgid "Custom Date"
+msgstr ""
+
+#: admin/class-user-profile.php:107
+msgid "1 Day"
+msgstr ""
+
+#: admin/class-user-profile.php:108
+msgid "7 Days"
+msgstr ""
+
+#: admin/class-user-profile.php:109
+msgid "30 Days"
+msgstr ""
+
+#: admin/class-user-profile.php:110
+msgid "90 Days"
+msgstr ""
+
+#: admin/class-user-profile.php:121
+msgid "Select the date and time when this block should automatically expire."
+msgstr ""
+
+#: admin/class-user-profile.php:129
+msgid "Block Information"
+msgstr ""
+
+#: admin/class-user-profile.php:137
+msgid "Blocked By:"
+msgstr ""
+
+#: admin/class-user-profile.php:144
+msgid "Blocked On:"
+msgstr ""
+
+#: admin/class-user-profile.php:154
+msgid "Expires On:"
+msgstr ""
+
+#: admin/class-user-profile.php:167
+msgid "Time Remaining:"
+msgstr ""
+
+#. translators: %1$d: number of days, %2$d: number of hours.
+#: admin/class-user-profile.php:172
+#, php-format
+msgid "%1$d days, %2$d hours"
+msgstr ""
+
+#: admin/class-user-profile.php:188
+msgid "Duration:"
+msgstr ""
+
+#: admin/class-user-profile.php:198 admin/class-user-profile.php:394
+msgid "Block History"
+msgstr ""
+
+#: admin/class-user-profile.php:203 admin/class-user-profile.php:398
+msgid "Loading history..."
+msgstr ""
+
+#: admin/class-user-profile.php:300 includes/class-block-manager.php:154
+msgid "Permission denied."
+msgstr ""
+
+#: admin/class-user-profile.php:306 includes/class-block-manager.php:160
+msgid "Invalid user ID."
+msgstr ""
+
+#: admin/class-user-profile.php:314
+msgid "No history available for this user."
+msgstr ""
+
+#: admin/class-user-profile.php:421
+msgid "Failed to load history."
+msgstr ""
+
+#: admin/class-user-profile.php:518
+msgid "Blocked Users Overview"
+msgstr ""
+
+#: admin/class-user-profile.php:541
+msgid "User Block Overview"
+msgstr ""
+
+#: admin/class-user-profile.php:542
+msgid "Real-time account management summary"
+msgstr ""
+
+#: admin/class-user-profile.php:549 admin/class-user-profile.php:650
+msgid "Blocked Users"
+msgstr ""
+
+#: admin/class-user-profile.php:553 admin/class-user-profile.php:569
+#: includes/class-cron-jobs.php:479
+msgid "Expiring Soon"
+msgstr ""
+
+#: admin/class-user-profile.php:561
+msgid "Actions This Week"
+msgstr ""
+
+#: admin/class-user-profile.php:611
+msgid "Recent Activity"
+msgstr ""
+
+#: admin/class-user-profile.php:644
+msgid "No recent activity"
+msgstr ""
+
+#: admin/class-user-profile.php:653
+msgid "All Users"
+msgstr ""
+
+#. translators: %d: number of blocked users.
+#: block-user-account.php:168
+#, php-format
+msgid "Blocked (%d)"
+msgstr ""
+
+#: block-user-account.php:179
+msgid "View Blocked Users"
+msgstr ""
+
+#: block-user-account.php:187
+msgid "Block Settings"
+msgstr ""
+
+#: block-user-account.php:226
+msgid "Documentation"
+msgstr ""
+
+#: block-user-account.php:232
+msgid "Rate Us"
+msgstr ""
+
+#: block-user-account.php:326
+msgid "Cannot unserialize singleton"
+msgstr ""
+
+#. translators: %s: date and time when the account will be unblocked.
+#: includes/class-authentication.php:133
+#, php-format
+msgid "Your account will be unblocked on %s."
+msgstr ""
+
+#: includes/class-authentication.php:205
+msgid "Your account has been unblocked. You can now login."
+msgstr ""
+
+#: includes/class-authentication.php:274
+msgid "Your account has been disabled."
+msgstr ""
+
+#: includes/class-block-manager.php:132
+msgid "User blocked successfully."
+msgstr ""
+
+#: includes/class-block-manager.php:133
+msgid "User unblocked successfully."
+msgstr ""
+
+#: includes/class-block-manager.php:150
+msgid "Security check failed."
+msgstr ""
+
+#: includes/class-block-manager.php:164
+msgid "You cannot modify your own account."
+msgstr ""
+
+#: includes/class-block-manager.php:185
+msgid "Invalid action."
+msgstr ""
+
+#. translators: %d: number of users.
+#: includes/class-block-manager.php:200
+#, php-format
+msgid "%d user(s) blocked successfully."
+msgstr ""
+
+#. translators: %d: number of users.
+#: includes/class-block-manager.php:202
+#, php-format
+msgid "%d user(s) temporarily blocked for 30 days."
+msgstr ""
+
+#: includes/class-cron-jobs.php:43
+msgid "Every 15 Minutes"
+msgstr ""
+
+#: includes/class-cron-jobs.php:48
+msgid "Every 6 Hours"
+msgstr ""
+
+#: includes/class-cron-jobs.php:53
+msgid "Weekly"
+msgstr ""
+
+#. translators: %1$s: site name, %2$s: date.
+#: includes/class-cron-jobs.php:161
+#, php-format
+msgid "[%1$s] Daily Block Report - %2$s"
+msgstr ""
+
+#. translators: %1$s: site name, %2$s: week number.
+#: includes/class-cron-jobs.php:192
+#, php-format
+msgid "[%1$s] Weekly Block Summary - Week %2$s"
+msgstr ""
+
+#: includes/class-cron-jobs.php:229
+msgid "Last 24 Hours"
+msgstr ""
+
+#. translators: %1$s: week number, %2$s: start date, %3$s: end date.
+#: includes/class-cron-jobs.php:254
+#, php-format
+msgid "Week %1$s (%2$s - %3$s)"
+msgstr ""
+
+#: includes/class-cron-jobs.php:432
+msgid "Daily Block Report"
+msgstr ""
+
+#: includes/class-cron-jobs.php:432
+msgid "Weekly Block Summary"
+msgstr ""
+
+#: includes/class-cron-jobs.php:444
+msgid "Blocked Today"
+msgstr ""
+
+#: includes/class-cron-jobs.php:451
+msgid "Blocked This Week"
+msgstr ""
+
+#: includes/class-cron-jobs.php:458
+msgid "Unblocked Today"
+msgstr ""
+
+#: includes/class-cron-jobs.php:487
+msgid "Attention:"
+msgstr ""
+
+#. translators: %1$d: number of users, %2$d: number of days.
+#: includes/class-cron-jobs.php:490
+#, php-format
+msgid "%1$d user(s) will be automatically unblocked within the next %2$d days."
+msgstr ""
+
+#: includes/class-cron-jobs.php:517
+msgid "View All Users"
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/class-cron-jobs.php:524
+#, php-format
+msgid "Automated report from %s"
+msgstr ""
+
+#: includes/class-cron-jobs.php:527
+msgid "To disable these reports, go to Block User Account settings."
+msgstr ""
+
+#. translators: %1$s: site name, %2$d: number of users.
+#: includes/class-cron-jobs.php:548
+#, php-format
+msgid "[%1$s] %2$d User(s) Automatically Unblocked"
+msgstr ""
+
+#. translators: %d: number of users.
+#: includes/class-cron-jobs.php:555
+#, php-format
+msgid ""
+"The cron job has automatically unblocked %d user(s) because their block "
+"period has expired."
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/class-email-notifications.php:54
+#, php-format
+msgid "[%s] Your account has been blocked"
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/class-email-notifications.php:102
+#, php-format
+msgid "[%s] Your account has been unblocked"
+msgstr ""
+
+#. translators: %1$s: site name, %2$s: user login name.
+#: includes/class-email-notifications.php:147
+#, php-format
+msgid "[%1$s] User Account Blocked: %2$s"
+msgstr ""
+
+#: includes/class-email-notifications.php:214
+msgid "User Account Blocked"
+msgstr ""
+
+#: includes/class-email-notifications.php:217
+msgid "A user account has been blocked on your website."
+msgstr ""
+
+#: includes/class-email-notifications.php:221
+#: includes/class-email-notifications.php:365
+msgid "User:"
+msgstr ""
+
+#: includes/class-email-notifications.php:225
+#: includes/class-email-notifications.php:369
+msgid "Email:"
+msgstr ""
+
+#: includes/class-email-notifications.php:229
+msgid "Blocked by:"
+msgstr ""
+
+#: includes/class-email-notifications.php:233
+#: includes/class-email-notifications.php:377
+msgid "Date:"
+msgstr ""
+
+#: includes/class-email-notifications.php:238
+#: includes/class-email-notifications.php:522
+msgid "Reason:"
+msgstr ""
+
+#: includes/class-email-notifications.php:247
+#: includes/class-email-notifications.php:385
+msgid "View User Profile"
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/class-email-notifications.php:254
+#: includes/class-email-notifications.php:392
+#, php-format
+msgid "This is an automated notification from %s"
+msgstr ""
+
+#. translators: %1$s: site name, %2$s: user login name.
+#: includes/class-email-notifications.php:291
+#, php-format
+msgid "[%1$s] User Account Unblocked: %2$s"
+msgstr ""
+
+#: includes/class-email-notifications.php:358
+msgid "User Account Unblocked"
+msgstr ""
+
+#: includes/class-email-notifications.php:361
+msgid "A user account has been unblocked on your website."
+msgstr ""
+
+#: includes/class-email-notifications.php:373
+msgid "Unblocked by:"
+msgstr ""
+
+#: includes/class-email-notifications.php:509
+msgid "Account Blocked"
+msgstr ""
+
+#. translators: %s: user_name.
+#. translators: %s: user name.
+#: includes/class-email-notifications.php:514
+#: includes/class-email-notifications.php:633
+#, php-format
+msgid "Hello %s,"
+msgstr ""
+
+#: includes/class-email-notifications.php:517
+msgid "Your account has been blocked on our website."
+msgstr ""
+
+#: includes/class-email-notifications.php:528
+#: includes/class-email-notifications.php:640
+msgid "Account Details:"
+msgstr ""
+
+#: includes/class-email-notifications.php:529
+#: includes/class-email-notifications.php:641
+msgid "Username:"
+msgstr ""
+
+#: includes/class-email-notifications.php:530
+msgid "Block Date:"
+msgstr ""
+
+#: includes/class-email-notifications.php:532
+msgid "Expiry Date:"
+msgstr ""
+
+#: includes/class-email-notifications.php:534
+msgid "Duration: Permanent"
+msgstr ""
+
+#: includes/class-email-notifications.php:538
+msgid ""
+"If you believe this is a mistake, please contact the site administrator."
+msgstr ""
+
+#: includes/class-email-notifications.php:542
+msgid "Contact Administrator"
+msgstr ""
+
+#: includes/class-email-notifications.php:548
+#: includes/class-email-notifications.php:653
+msgid "This is an automated message. Please do not reply to this email."
+msgstr ""
+
+#: includes/class-email-notifications.php:628
+msgid "Account Unblocked"
+msgstr ""
+
+#: includes/class-email-notifications.php:636
+msgid "Your account has been unblocked and you can now login again."
+msgstr ""
+
+#: includes/class-email-notifications.php:642
+msgid "Unblock Date:"
+msgstr ""
+
+#: includes/class-email-notifications.php:647
+msgid "Login to Your Account"
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/class-email-notifications.php:675
+#, php-format
+msgid "[%s] Email Test - Block User Account Plugin"
+msgstr ""
+
+#. translators: %s: site name.
+#: includes/class-email-notifications.php:681
+#, php-format
+msgid ""
+"This is a test email from the Block User Account plugin on %s. If you "
+"received this email, your email configuration is working correctly."
+msgstr ""
+
+#: includes/class-logger.php:377
+msgid "Unblocked"
+msgstr ""
+
+#: includes/class-logger.php:378
+msgid "Bulk Blocked"
+msgstr ""
+
+#: includes/class-logger.php:379
+msgid "Bulk Unblocked"
+msgstr ""
+
+#: includes/class-logger.php:380
+msgid "Quick Blocked"
+msgstr ""
+
+#: includes/class-logger.php:381
+msgid "Quick Unblocked"
+msgstr ""
+
+#: includes/class-logger.php:384
+msgid "Auto Unblocked (Cron)"
+msgstr ""
+
+#: includes/class-logger.php:385
+msgid "Blocked Login Attempt"
+msgstr ""
+
+#: includes/class-logger.php:386
+msgid "Failed Login"
+msgstr ""
+
+#. Plugin Name of the plugin/theme
+msgid "Belaka - Block User Account"
+msgstr ""
+
+#. Plugin URI of the plugin/theme
+msgid "https://dangoweb.ir/product/buacc-wordpress-user-block-plugin/"
+msgstr ""
+
+#. Description of the plugin/theme
+msgid ""
+"Advanced user account management - Block users temporarily or permanently "
+"with custom messages, email notifications, activity logs and bulk actions"
+msgstr ""
+
+#. Author of the plugin/theme
+msgid "DangoWeb"
+msgstr ""
+
+#. Author URI of the plugin/theme
+msgid "https://dangoweb.ir"
+msgstr ""

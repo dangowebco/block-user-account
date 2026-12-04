@@ -142,7 +142,7 @@ class BUA_Admin_Menu
     public function render_settings_page()
     {
         if (!current_user_can('manage_options')) {
-            wp_die(__('You do not have sufficient permissions to access this page.', 'block-user-account'));
+            wp_die(esc_html__('You do not have sufficient permissions to access this page.', 'block-user-account'));
         }
 
         $this->process_tools_actions();
@@ -156,25 +156,25 @@ class BUA_Admin_Menu
                 </div>
                 <div class="bua-settings-header-info">
                     <h1><?php echo esc_html(get_admin_page_title()); ?></h1>
-                    <p><?php _e('Manage blocking settings, view statistics, and use tools', 'block-user-account'); ?></p>
+                    <p><?php esc_html_e('Manage blocking settings, view statistics, and use tools', 'block-user-account'); ?></p>
                 </div>
             </div>
 
             <nav class="bua-settings-nav">
-                <a href="<?php echo add_query_arg('tab', 'settings'); ?>"
+                <a href="<?php echo esc_url(add_query_arg('tab', 'settings')); ?>"
                     class="bua-nav-item <?php echo $active_tab === 'settings' ? 'active' : ''; ?>">
                     <span class="dashicons dashicons-admin-generic"></span>
-                    <span class="bua-nav-label"><?php _e('Settings', 'block-user-account'); ?></span>
+                    <span class="bua-nav-label"><?php esc_html_e('Settings', 'block-user-account'); ?></span>
                 </a>
-                <a href="<?php echo add_query_arg('tab', 'statistics'); ?>"
+                <a href="<?php echo esc_url(add_query_arg('tab', 'statistics')); ?>"
                     class="bua-nav-item <?php echo $active_tab === 'statistics' ? 'active' : ''; ?>">
                     <span class="dashicons dashicons-chart-bar"></span>
-                    <span class="bua-nav-label"><?php _e('Statistics', 'block-user-account'); ?></span>
+                    <span class="bua-nav-label"><?php esc_html_e('Statistics', 'block-user-account'); ?></span>
                 </a>
-                <a href="<?php echo add_query_arg('tab', 'tools'); ?>"
+                <a href="<?php echo esc_url(add_query_arg('tab', 'tools')); ?>"
                     class="bua-nav-item <?php echo $active_tab === 'tools' ? 'active' : ''; ?>">
                     <span class="dashicons dashicons-admin-tools"></span>
-                    <span class="bua-nav-label"><?php _e('Tools', 'block-user-account'); ?></span>
+                    <span class="bua-nav-label"><?php esc_html_e('Tools', 'block-user-account'); ?></span>
                 </a>
             </nav>
 
@@ -204,7 +204,7 @@ class BUA_Admin_Menu
             ?>
             <div class="bua-settings-submit">
                 <button type="submit" class="button button-primary button-hero">
-                    <?php _e('Save All Settings', 'block-user-account'); ?>
+                    <?php esc_html_e('Save All Settings', 'block-user-account'); ?>
                 </button>
             </div>
         </form>
@@ -226,42 +226,42 @@ class BUA_Admin_Menu
                 <div class="bua-stat-icon"><span class="dashicons dashicons-lock"></span></div>
                 <div class="bua-stat-content">
                     <div class="bua-stat-value"><?php echo esc_html($blocked_count); ?></div>
-                    <div class="bua-stat-label"><?php _e('Currently Blocked', 'block-user-account'); ?></div>
+                    <div class="bua-stat-label"><?php esc_html_e('Currently Blocked', 'block-user-account'); ?></div>
                 </div>
             </div>
             <div class="bua-stat-box bua-stat-danger">
                 <div class="bua-stat-icon"><span class="dashicons dashicons-no"></span></div>
                 <div class="bua-stat-content">
                     <div class="bua-stat-value"><?php echo esc_html($stats['total_blocks']); ?></div>
-                    <div class="bua-stat-label"><?php _e('Blocked This Month', 'block-user-account'); ?></div>
+                    <div class="bua-stat-label"><?php esc_html_e('Blocked This Month', 'block-user-account'); ?></div>
                 </div>
             </div>
             <div class="bua-stat-box bua-stat-success">
                 <div class="bua-stat-icon"><span class="dashicons dashicons-yes"></span></div>
                 <div class="bua-stat-content">
                     <div class="bua-stat-value"><?php echo esc_html($stats['total_unblocks']); ?></div>
-                    <div class="bua-stat-label"><?php _e('Unblocked This Month', 'block-user-account'); ?></div>
+                    <div class="bua-stat-label"><?php esc_html_e('Unblocked This Month', 'block-user-account'); ?></div>
                 </div>
             </div>
             <div class="bua-stat-box bua-stat-warning">
                 <div class="bua-stat-icon"><span class="dashicons dashicons-update"></span></div>
                 <div class="bua-stat-content">
                     <div class="bua-stat-value"><?php echo esc_html($stats['auto_unblocks']); ?></div>
-                    <div class="bua-stat-label"><?php _e('Auto Unblocked', 'block-user-account'); ?></div>
+                    <div class="bua-stat-label"><?php esc_html_e('Auto Unblocked', 'block-user-account'); ?></div>
                 </div>
             </div>
             <div class="bua-stat-box bua-stat-info">
                 <div class="bua-stat-icon"><span class="dashicons dashicons-warning"></span></div>
                 <div class="bua-stat-content">
                     <div class="bua-stat-value"><?php echo esc_html($stats['failed_attempts']); ?></div>
-                    <div class="bua-stat-label"><?php _e('Failed Attempts', 'block-user-account'); ?></div>
+                    <div class="bua-stat-label"><?php esc_html_e('Failed Attempts', 'block-user-account'); ?></div>
                 </div>
             </div>
             <div class="bua-stat-box bua-stat-dark">
                 <div class="bua-stat-icon"><span class="dashicons dashicons-list-view"></span></div>
                 <div class="bua-stat-content">
                     <div class="bua-stat-value"><?php echo esc_html($total_logs); ?></div>
-                    <div class="bua-stat-label"><?php _e('Total Logs', 'block-user-account'); ?></div>
+                    <div class="bua-stat-label"><?php esc_html_e('Total Logs', 'block-user-account'); ?></div>
                 </div>
             </div>
         </div>
@@ -270,16 +270,16 @@ class BUA_Admin_Menu
             <div class="bua-card">
                 <div class="bua-card-header">
                     <span class="dashicons dashicons-clock"></span>
-                    <h3><?php _e('Recent Activities', 'block-user-account'); ?></h3>
+                    <h3><?php esc_html_e('Recent Activities', 'block-user-account'); ?></h3>
                 </div>
                 <div class="bua-card-body">
                     <table class="bua-table">
                         <thead>
                             <tr>
-                                <th><?php _e('User', 'block-user-account'); ?></th>
-                                <th><?php _e('Action', 'block-user-account'); ?></th>
-                                <th><?php _e('Admin', 'block-user-account'); ?></th>
-                                <th><?php _e('Date', 'block-user-account'); ?></th>
+                                <th><?php esc_html_e('User', 'block-user-account'); ?></th>
+                                <th><?php esc_html_e('Action', 'block-user-account'); ?></th>
+                                <th><?php esc_html_e('Admin', 'block-user-account'); ?></th>
+                                <th><?php esc_html_e('Date', 'block-user-account'); ?></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -292,16 +292,16 @@ class BUA_Admin_Menu
                                     <td>
                                         <?php if ($user): ?>
                                             <?php echo get_avatar($user->ID, 20, '', '', array('class' => 'bua-table-avatar')); ?>
-                                            <a href="<?php echo get_edit_user_link($activity->user_id); ?>">
+                                            <a href="<?php echo esc_url(get_edit_user_link($activity->user_id)); ?>">
                                                 <?php echo esc_html($user->display_name); ?>
                                             </a>
                                         <?php else: ?>
-                                            <?php _e('Unknown', 'block-user-account'); ?>
+                                            <?php esc_html_e('Unknown', 'block-user-account'); ?>
                                         <?php endif; ?>
                                     </td>
                                     <td><?php echo esc_html($action_label); ?></td>
-                                    <td><?php echo $admin ? esc_html($admin->display_name) : __('System', 'block-user-account'); ?></td>
-                                    <td><?php echo human_time_diff(strtotime($activity->timestamp), current_time('timestamp')) . ' ' . __('ago', 'block-user-account'); ?></td>
+                                    <td><?php echo $admin ? esc_html($admin->display_name) : esc_html__('System', 'block-user-account'); ?></td>
+                                    <td><?php echo esc_html(human_time_diff(strtotime($activity->timestamp), current_time('timestamp'))) . ' ' . esc_html__('ago', 'block-user-account'); ?></td>
                                 </tr>
                             <?php endforeach; ?>
                         </tbody>
@@ -322,15 +322,15 @@ class BUA_Admin_Menu
             <div class="bua-card">
                 <div class="bua-card-header">
                     <span class="dashicons dashicons-update"></span>
-                    <h3><?php _e('Check Expired Blocks', 'block-user-account'); ?></h3>
+                    <h3><?php esc_html_e('Check Expired Blocks', 'block-user-account'); ?></h3>
                 </div>
                 <div class="bua-card-body">
-                    <p><?php _e('Manually check and unblock users whose block period has expired.', 'block-user-account'); ?></p>
+                    <p><?php esc_html_e('Manually check and unblock users whose block period has expired.', 'block-user-account'); ?></p>
                     <form method="post">
                         <?php wp_nonce_field('bua_tools_action', 'bua_tools_nonce'); ?>
                         <button type="submit" name="bua_run_check" class="button button-primary">
                             <span class="dashicons dashicons-controls-play"></span>
-                            <?php _e('Run Check Now', 'block-user-account'); ?>
+                            <?php esc_html_e('Run Check Now', 'block-user-account'); ?>
                         </button>
                     </form>
                 </div>
@@ -339,16 +339,16 @@ class BUA_Admin_Menu
             <div class="bua-card">
                 <div class="bua-card-header">
                     <span class="dashicons dashicons-trash"></span>
-                    <h3><?php _e('Clean Old Logs', 'block-user-account'); ?></h3>
+                    <h3><?php esc_html_e('Clean Old Logs', 'block-user-account'); ?></h3>
                 </div>
                 <div class="bua-card-body">
-                    <p><?php _e('Delete activity logs older than the retention period.', 'block-user-account'); ?></p>
+                    <p><?php esc_html_e('Delete activity logs older than the retention period.', 'block-user-account'); ?></p>
                     <form method="post">
                         <?php wp_nonce_field('bua_tools_action', 'bua_tools_nonce'); ?>
                         <button type="submit" name="bua_clean_logs" class="button"
                             onclick="return confirm('<?php echo esc_js(__('Are you sure you want to delete old logs?', 'block-user-account')); ?>');">
                             <span class="dashicons dashicons-trash"></span>
-                            <?php _e('Clean Logs', 'block-user-account'); ?>
+                            <?php esc_html_e('Clean Logs', 'block-user-account'); ?>
                         </button>
                     </form>
                 </div>
@@ -357,13 +357,13 @@ class BUA_Admin_Menu
             <div class="bua-card">
                 <div class="bua-card-header">
                     <span class="dashicons dashicons-download"></span>
-                    <h3><?php _e('Export Logs', 'block-user-account'); ?></h3>
+                    <h3><?php esc_html_e('Export Logs', 'block-user-account'); ?></h3>
                 </div>
                 <div class="bua-card-body">
-                    <p><?php _e('Download all activity logs as a CSV file.', 'block-user-account'); ?></p>
-                    <a href="<?php echo wp_nonce_url(admin_url('options-general.php?page=block-user-account-settings&tab=tools&bua_export=1'), 'bua_export_logs', 'bua_export_nonce'); ?>" class="button">
+                    <p><?php esc_html_e('Download all activity logs as a CSV file.', 'block-user-account'); ?></p>
+                    <a href="<?php echo esc_url(wp_nonce_url(admin_url('options-general.php?page=block-user-account-settings&tab=tools&bua_export=1'), 'bua_export_logs', 'bua_export_nonce')); ?>" class="button">
                         <span class="dashicons dashicons-media-spreadsheet"></span>
-                        <?php _e('Export CSV', 'block-user-account'); ?>
+                        <?php esc_html_e('Export CSV', 'block-user-account'); ?>
                     </a>
                 </div>
             </div>
@@ -371,15 +371,15 @@ class BUA_Admin_Menu
             <div class="bua-card">
                 <div class="bua-card-header">
                     <span class="dashicons dashicons-email"></span>
-                    <h3><?php _e('Test Email', 'block-user-account'); ?></h3>
+                    <h3><?php esc_html_e('Test Email', 'block-user-account'); ?></h3>
                 </div>
                 <div class="bua-card-body">
-                    <p><?php _e('Send a test email to verify email configuration.', 'block-user-account'); ?></p>
+                    <p><?php esc_html_e('Send a test email to verify email configuration.', 'block-user-account'); ?></p>
                     <form method="post">
                         <?php wp_nonce_field('bua_tools_action', 'bua_tools_nonce'); ?>
                         <button type="submit" name="bua_test_email" class="button">
                             <span class="dashicons dashicons-email-alt"></span>
-                            <?php _e('Send Test Email', 'block-user-account'); ?>
+                            <?php esc_html_e('Send Test Email', 'block-user-account'); ?>
                         </button>
                     </form>
                 </div>
@@ -388,37 +388,37 @@ class BUA_Admin_Menu
             <div class="bua-card bua-card-full">
                 <div class="bua-card-header">
                     <span class="dashicons dashicons-backup"></span>
-                    <h3><?php _e('Scheduled Tasks', 'block-user-account'); ?></h3>
+                    <h3><?php esc_html_e('Scheduled Tasks', 'block-user-account'); ?></h3>
                 </div>
                 <div class="bua-card-body">
                     <table class="bua-table">
                         <thead>
                             <tr>
-                                <th><?php _e('Task', 'block-user-account'); ?></th>
-                                <th><?php _e('Next Run', 'block-user-account'); ?></th>
-                                <th><?php _e('Status', 'block-user-account'); ?></th>
+                                <th><?php esc_html_e('Task', 'block-user-account'); ?></th>
+                                <th><?php esc_html_e('Next Run', 'block-user-account'); ?></th>
+                                <th><?php esc_html_e('Status', 'block-user-account'); ?></th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><span class="dashicons dashicons-clock"></span> <?php _e('Check Expired Blocks', 'block-user-account'); ?></td>
-                                <td><?php echo BUA_Cron_Jobs::get_next_scheduled('bua_check_expired_blocks') ?: '—'; ?></td>
-                                <td><span class="bua-status-active"><?php _e('Active', 'block-user-account'); ?></span></td>
+                                <td><span class="dashicons dashicons-clock"></span> <?php esc_html_e('Check Expired Blocks', 'block-user-account'); ?></td>
+                                <td><?php echo esc_html(BUA_Cron_Jobs::get_next_scheduled('bua_check_expired_blocks') ?: '—'); ?></td>
+                                <td><span class="bua-status-active"><?php esc_html_e('Active', 'block-user-account'); ?></span></td>
                             </tr>
                             <tr>
-                                <td><span class="dashicons dashicons-email-alt"></span> <?php _e('Daily Report', 'block-user-account'); ?></td>
-                                <td><?php echo BUA_Cron_Jobs::get_next_scheduled('bua_daily_report') ?: '—'; ?></td>
-                                <td><?php echo get_option('bua_daily_report', 'no') === 'yes' ? '<span class="bua-status-active">' . __('Active', 'block-user-account') . '</span>' : '<span class="bua-status-inactive">' . __('Disabled', 'block-user-account') . '</span>'; ?></td>
+                                <td><span class="dashicons dashicons-email-alt"></span> <?php esc_html_e('Daily Report', 'block-user-account'); ?></td>
+                                <td><?php echo esc_html(BUA_Cron_Jobs::get_next_scheduled('bua_daily_report') ?: '—'); ?></td>
+                                <td><?php echo get_option('bua_daily_report', 'no') === 'yes' ? '<span class="bua-status-active">' . esc_html__('Active', 'block-user-account') . '</span>' : '<span class="bua-status-inactive">' . esc_html__('Disabled', 'block-user-account') . '</span>'; ?></td>
                             </tr>
                             <tr>
-                                <td><span class="dashicons dashicons-trash"></span> <?php _e('Clean Old Logs', 'block-user-account'); ?></td>
-                                <td><?php echo BUA_Cron_Jobs::get_next_scheduled('bua_cleanup_logs') ?: '—'; ?></td>
-                                <td><span class="bua-status-active"><?php _e('Active', 'block-user-account'); ?></span></td>
+                                <td><span class="dashicons dashicons-trash"></span> <?php esc_html_e('Clean Old Logs', 'block-user-account'); ?></td>
+                                <td><?php echo esc_html(BUA_Cron_Jobs::get_next_scheduled('bua_cleanup_logs') ?: '—'); ?></td>
+                                <td><span class="bua-status-active"><?php esc_html_e('Active', 'block-user-account'); ?></span></td>
                             </tr>
                             <tr>
-                                <td><span class="dashicons dashicons-chart-bar"></span> <?php _e('Weekly Summary', 'block-user-account'); ?></td>
-                                <td><?php echo BUA_Cron_Jobs::get_next_scheduled('bua_weekly_summary') ?: '—'; ?></td>
-                                <td><?php echo get_option('bua_weekly_summary', 'no') === 'yes' ? '<span class="bua-status-active">' . __('Active', 'block-user-account') . '</span>' : '<span class="bua-status-inactive">' . __('Disabled', 'block-user-account') . '</span>'; ?></td>
+                                <td><span class="dashicons dashicons-chart-bar"></span> <?php esc_html_e('Weekly Summary', 'block-user-account'); ?></td>
+                                <td><?php echo esc_html(BUA_Cron_Jobs::get_next_scheduled('bua_weekly_summary') ?: '—'); ?></td>
+                                <td><?php echo get_option('bua_weekly_summary', 'no') === 'yes' ? '<span class="bua-status-active">' . esc_html__('Active', 'block-user-account') . '</span>' : '<span class="bua-status-inactive">' . esc_html__('Disabled', 'block-user-account') . '</span>'; ?></td>
                             </tr>
                         </tbody>
                     </table>
@@ -440,21 +440,25 @@ class BUA_Admin_Menu
         if (isset($_POST['bua_run_check']) && check_admin_referer('bua_tools_action', 'bua_tools_nonce')) {
             $cron = new BUA_Cron_Jobs();
             $cron->check_expired_blocks();
-            echo '<div class="notice notice-success is-dismissible"><p><span class="dashicons dashicons-yes-alt"></span> ' . __('Expired blocks check completed.', 'block-user-account') . '</p></div>';
+            echo '<div class="notice notice-success is-dismissible"><p><span class="dashicons dashicons-yes-alt"></span> ' . esc_html__('Expired blocks check completed.', 'block-user-account') . '</p></div>';
         }
 
         if (isset($_POST['bua_clean_logs']) && check_admin_referer('bua_tools_action', 'bua_tools_nonce')) {
             $days = get_option('bua_log_retention_days', 90);
             $deleted = BUA_Logger::clean_old_logs($days);
-            echo '<div class="notice notice-success is-dismissible"><p><span class="dashicons dashicons-trash"></span> ' . sprintf(__('%d old log entries deleted.', 'block-user-account'), $deleted) . '</p></div>';
+            echo '<div class="notice notice-success is-dismissible"><p><span class="dashicons dashicons-trash"></span> ' . esc_html(sprintf(
+                /* translators: %d: number of deleted log entries. */
+                __('%d old log entries deleted.', 'block-user-account'),
+                $deleted
+            )) . '</p></div>';
         }
 
         if (isset($_POST['bua_test_email']) && check_admin_referer('bua_tools_action', 'bua_tools_nonce')) {
             $result = BUA_Email_Notifications::send_test_email(get_option('admin_email'));
             if ($result) {
-                echo '<div class="notice notice-success is-dismissible"><p><span class="dashicons dashicons-email-alt"></span> ' . __('Test email sent successfully!', 'block-user-account') . '</p></div>';
+                echo '<div class="notice notice-success is-dismissible"><p><span class="dashicons dashicons-email-alt"></span> ' . esc_html__('Test email sent successfully!', 'block-user-account') . '</p></div>';
             } else {
-                echo '<div class="notice notice-error is-dismissible"><p><span class="dashicons dashicons-no"></span> ' . __('Failed to send test email.', 'block-user-account') . '</p></div>';
+                echo '<div class="notice notice-error is-dismissible"><p><span class="dashicons dashicons-no"></span> ' . esc_html__('Failed to send test email.', 'block-user-account') . '</p></div>';
             }
         }
     }
@@ -519,7 +523,7 @@ class BUA_Admin_Menu
             <div class="bua-card-body">
                 <div class="bua-number-field">
                     <input type="number" id="<?php echo esc_attr($option_name); ?>" name="<?php echo esc_attr($option_name); ?>" value="<?php echo esc_attr($value); ?>" min="7" max="365" step="1" class="small-text">
-                    <span class="bua-number-suffix"><?php _e('days', 'block-user-account'); ?></span>
+                    <span class="bua-number-suffix"><?php esc_html_e('days', 'block-user-account'); ?></span>
                 </div>
                 <?php if (isset($args['description'])): ?>
                     <p class="bua-field-desc"><?php echo esc_html($args['description']); ?></p>
@@ -531,15 +535,15 @@ class BUA_Admin_Menu
 
     public function render_notifications_section()
     {
-        echo '<div class="bua-section-header"><span class="dashicons dashicons-email"></span><h2>' . __('Email Notifications', 'block-user-account') . '</h2></div>';
+        echo '<div class="bua-section-header"><span class="dashicons dashicons-email"></span><h2>' . esc_html__('Email Notifications', 'block-user-account') . '</h2></div>';
     }
     public function render_general_section()
     {
-        echo '<div class="bua-section-header"><span class="dashicons dashicons-admin-generic"></span><h2>' . __('General Settings', 'block-user-account') . '</h2></div>';
+        echo '<div class="bua-section-header"><span class="dashicons dashicons-admin-generic"></span><h2>' . esc_html__('General Settings', 'block-user-account') . '</h2></div>';
     }
     public function render_logs_section()
     {
-        echo '<div class="bua-section-header"><span class="dashicons dashicons-list-view"></span><h2>' . __('Activity Logs', 'block-user-account') . '</h2></div>';
+        echo '<div class="bua-section-header"><span class="dashicons dashicons-list-view"></span><h2>' . esc_html__('Activity Logs', 'block-user-account') . '</h2></div>';
     }
 
     public function sanitize_checkbox($value)

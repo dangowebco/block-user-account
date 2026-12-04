@@ -48,12 +48,12 @@ class BUA_User_Profile
         $blocked_by      = get_user_meta($user_id, 'blocked_by', true);
         $blocked_date    = get_user_meta($user_id, 'blocked_date', true);
 ?>
-        <h2><?php _e('Account Blocking Management', 'block-user-account'); ?></h2>
+        <h2><?php esc_html_e('Account Blocking Management', 'block-user-account'); ?></h2>
 
         <table class="form-table" id="bua-block-fields">
             <tr>
                 <th>
-                    <label for="bua_user_status"><?php _e('Account Status', 'block-user-account'); ?></label>
+                    <label for="bua_user_status"><?php esc_html_e('Account Status', 'block-user-account'); ?></label>
                 </th>
                 <td>
                     <label class="bua-toggle-switch">
@@ -67,10 +67,10 @@ class BUA_User_Profile
                     <span class="bua-status-text" id="bua-status-indicator">
                         <?php if ($is_blocked): ?>
                             <span style="color: #e74c3c;">&#9679;</span>
-                            <?php _e('Blocked', 'block-user-account'); ?>
+                            <?php esc_html_e('Blocked', 'block-user-account'); ?>
                         <?php else: ?>
                             <span style="color: #27ae60;">&#9679;</span>
-                            <?php _e('Active', 'block-user-account'); ?>
+                            <?php esc_html_e('Active', 'block-user-account'); ?>
                         <?php endif; ?>
                     </span>
                 </td>
@@ -78,7 +78,7 @@ class BUA_User_Profile
 
             <tr class="bua-block-options" <?php echo !$is_blocked ? 'style="display:none;"' : ''; ?>>
                 <th>
-                    <label for="bua_user_status_message"><?php _e('Block Reason', 'block-user-account'); ?></label>
+                    <label for="bua_user_status_message"><?php esc_html_e('Block Reason', 'block-user-account'); ?></label>
                 </th>
                 <td>
                     <textarea id="bua_user_status_message"
@@ -87,27 +87,27 @@ class BUA_User_Profile
                         rows="4"
                         placeholder="<?php esc_attr_e('Enter the reason for blocking this user...', 'block-user-account'); ?>"><?php echo esc_textarea($block_message); ?></textarea>
                     <p class="description">
-                        <?php _e('This message will be shown to the user when they try to login. Leave empty to use the default message.', 'block-user-account'); ?>
+                        <?php esc_html_e('This message will be shown to the user when they try to login. Leave empty to use the default message.', 'block-user-account'); ?>
                     </p>
                 </td>
             </tr>
 
             <tr class="bua-block-options" <?php echo !$is_blocked ? 'style="display:none;"' : ''; ?>>
                 <th>
-                    <label for="bua_block_duration"><?php _e('Block Duration', 'block-user-account'); ?></label>
+                    <label for="bua_block_duration"><?php esc_html_e('Block Duration', 'block-user-account'); ?></label>
                 </th>
                 <td>
                     <select id="bua_block_duration" name="bua_block_duration">
                         <option value="permanent" <?php selected(empty($block_expiry)); ?>>
-                            <?php _e('Permanent', 'block-user-account'); ?>
+                            <?php esc_html_e('Permanent', 'block-user-account'); ?>
                         </option>
                         <option value="custom" <?php selected(!empty($block_expiry)); ?>>
-                            <?php _e('Custom Date', 'block-user-account'); ?>
+                            <?php esc_html_e('Custom Date', 'block-user-account'); ?>
                         </option>
-                        <option value="1_day"><?php _e('1 Day', 'block-user-account'); ?></option>
-                        <option value="7_days"><?php _e('7 Days', 'block-user-account'); ?></option>
-                        <option value="30_days"><?php _e('30 Days', 'block-user-account'); ?></option>
-                        <option value="90_days"><?php _e('90 Days', 'block-user-account'); ?></option>
+                        <option value="1_day"><?php esc_html_e('1 Day', 'block-user-account'); ?></option>
+                        <option value="7_days"><?php esc_html_e('7 Days', 'block-user-account'); ?></option>
+                        <option value="30_days"><?php esc_html_e('30 Days', 'block-user-account'); ?></option>
+                        <option value="90_days"><?php esc_html_e('90 Days', 'block-user-account'); ?></option>
                     </select>
 
                     <div id="bua-custom-expiry-wrapper"
@@ -118,7 +118,7 @@ class BUA_User_Profile
                             name="bua_block_expiry"
                             value="<?php echo esc_attr($block_expiry); ?>">
                         <p class="description">
-                            <?php _e('Select the date and time when this block should automatically expire.', 'block-user-account'); ?>
+                            <?php esc_html_e('Select the date and time when this block should automatically expire.', 'block-user-account'); ?>
                         </p>
                     </div>
                 </td>
@@ -126,7 +126,7 @@ class BUA_User_Profile
 
             <?php if ($is_blocked): ?>
                 <tr class="bua-block-options">
-                    <th><?php _e('Block Information', 'block-user-account'); ?></th>
+                    <th><?php esc_html_e('Block Information', 'block-user-account'); ?></th>
                     <td>
                         <div class="bua-block-details">
                             <?php if ($blocked_by):
@@ -134,28 +134,28 @@ class BUA_User_Profile
                                 $admin_name = $admin_user ? $admin_user->display_name : __('Unknown', 'block-user-account');
                             ?>
                                 <p>
-                                    <strong><?php _e('Blocked By:', 'block-user-account'); ?></strong>
+                                    <strong><?php esc_html_e('Blocked By:', 'block-user-account'); ?></strong>
                                     <?php echo esc_html($admin_name); ?>
                                 </p>
                             <?php endif; ?>
 
                             <?php if ($blocked_date): ?>
                                 <p>
-                                    <strong><?php _e('Blocked On:', 'block-user-account'); ?></strong>
-                                    <?php echo date_i18n(
+                                    <strong><?php esc_html_e('Blocked On:', 'block-user-account'); ?></strong>
+                                    <?php echo esc_html(date_i18n(
                                         get_option('date_format') . ' ' . get_option('time_format'),
                                         strtotime($blocked_date)
-                                    ); ?>
+                                    )); ?>
                                 </p>
                             <?php endif; ?>
 
                             <?php if ($block_expiry): ?>
                                 <p>
-                                    <strong><?php _e('Expires On:', 'block-user-account'); ?></strong>
-                                    <?php echo date_i18n(
+                                    <strong><?php esc_html_e('Expires On:', 'block-user-account'); ?></strong>
+                                    <?php echo esc_html(date_i18n(
                                         get_option('date_format') . ' ' . get_option('time_format'),
                                         strtotime($block_expiry)
-                                    ); ?>
+                                    )); ?>
                                 </p>
                                 <?php
                                 $remaining = strtotime($block_expiry) - current_time('timestamp');
@@ -164,20 +164,29 @@ class BUA_User_Profile
                                     $hours = floor(($remaining % DAY_IN_SECONDS) / HOUR_IN_SECONDS);
                                 ?>
                                     <p>
-                                        <strong><?php _e('Time Remaining:', 'block-user-account'); ?></strong>
+                                        <strong><?php esc_html_e('Time Remaining:', 'block-user-account'); ?></strong>
                                         <?php
                                         if ($days > 0) {
-                                            printf(__('%d days, %d hours', 'block-user-account'), $days, $hours);
+                                            echo esc_html(sprintf(
+                                                /* translators: %1$d: number of days, %2$d: number of hours. */
+                                                __('%1$d days, %2$d hours', 'block-user-account'),
+                                                $days,
+                                                $hours
+                                            ));
                                         } else {
-                                            printf(__('%d hours', 'block-user-account'), $hours);
+                                            echo esc_html(sprintf(
+                                                /* translators: %d: number of hours. */
+                                                __('%d hours', 'block-user-account'),
+                                                $hours
+                                            ));
                                         }
                                         ?>
                                     </p>
                                 <?php endif; ?>
                             <?php else: ?>
                                 <p>
-                                    <strong><?php _e('Duration:', 'block-user-account'); ?></strong>
-                                    <span style="color: #e74c3c;"><?php _e('Permanent', 'block-user-account'); ?></span>
+                                    <strong><?php esc_html_e('Duration:', 'block-user-account'); ?></strong>
+                                    <span style="color: #e74c3c;"><?php esc_html_e('Permanent', 'block-user-account'); ?></span>
                                 </p>
                             <?php endif; ?>
                         </div>
@@ -186,12 +195,12 @@ class BUA_User_Profile
 
                 <?php if ($is_blocked): ?>
                     <tr id="bua-history-row">
-                        <th><?php _e('Block History', 'block-user-account'); ?></th>
+                        <th><?php esc_html_e('Block History', 'block-user-account'); ?></th>
                         <td>
                             <div id="bua-history-container" class="bua-history-container">
                                 <div class="bua-history-loading">
                                     <span class="spinner is-active" style="float:none;margin:0;vertical-align:middle;"></span>
-                                    <?php _e('Loading history...', 'block-user-account'); ?>
+                                    <?php esc_html_e('Loading history...', 'block-user-account'); ?>
                                 </div>
                             </div>
                         </td>
@@ -249,7 +258,7 @@ class BUA_User_Profile
                 delete_user_meta($user_id, 'user_status_message');
             }
 
-            if (!empty($_POST['bua_block_expiry']) && $_POST['bua_block_duration'] !== 'permanent') {
+            if (!empty($_POST['bua_block_expiry']) && ($_POST['bua_block_duration'] ?? '') !== 'permanent') {
                 update_user_meta(
                     $user_id,
                     'block_expiry_date',
@@ -288,13 +297,13 @@ class BUA_User_Profile
         check_ajax_referer('bua_get_history', 'nonce');
 
         if (!current_user_can('edit_users')) {
-            wp_die(__('Permission denied.', 'block-user-account'));
+            wp_die(esc_html__('Permission denied.', 'block-user-account'));
         }
 
         $user_id = isset($_POST['user_id']) ? intval($_POST['user_id']) : 0;
 
         if (!$user_id) {
-            wp_die(__('Invalid user ID.', 'block-user-account'));
+            wp_die(esc_html__('Invalid user ID.', 'block-user-account'));
         }
 
         $history = BUA_Logger::get_user_history($user_id, 20);
@@ -302,7 +311,7 @@ class BUA_User_Profile
         if (empty($history)) {
             echo '<div class="bua-history-empty">';
             echo '<span class="dashicons dashicons-clock"></span>';
-            echo '<p>' . __('No history available for this user.', 'block-user-account') . '</p>';
+            echo '<p>' . esc_html__('No history available for this user.', 'block-user-account') . '</p>';
             echo '</div>';
             wp_die();
         }
@@ -317,7 +326,7 @@ class BUA_User_Profile
                 <strong><?php echo esc_html($admin_name); ?></strong>
                 — <?php echo esc_html($action_label); ?>
                 <small>
-                    <?php echo human_time_diff(strtotime($entry->timestamp), current_time('timestamp')) . ' ' . __('ago', 'block-user-account'); ?>
+                    <?php echo esc_html(human_time_diff(strtotime($entry->timestamp), current_time('timestamp'))) . ' ' . esc_html__('ago', 'block-user-account'); ?>
                 </small>
                 <?php if (!empty($entry->reason)): ?>
                     <em><?php echo esc_html($entry->reason); ?></em>
@@ -371,7 +380,7 @@ class BUA_User_Profile
         ?>
         <script type="text/javascript">
             jQuery(document).ready(function($) {
-                var userId = <?php echo $user_id; ?>;
+                var userId = <?php echo esc_js($user_id); ?>;
                 var historyLoaded = false;
 
                 function loadHistory() {
@@ -399,7 +408,7 @@ class BUA_User_Profile
                         data: {
                             action: 'bua_get_user_history',
                             user_id: userId,
-                            nonce: '<?php echo wp_create_nonce('bua_get_history'); ?>'
+                            nonce: '<?php echo esc_js(wp_create_nonce('bua_get_history')); ?>'
                         },
                         success: function(response) {
                             if (response) {
@@ -486,7 +495,7 @@ class BUA_User_Profile
      */
     public static function get_expiring_soon($days = 2)
     {
-        $future = date('Y-m-d H:i:s', strtotime("+{$days} days"));
+        $future = gmdate('Y-m-d H:i:s', strtotime("+{$days} days"));
         $now    = current_time('mysql');
 
         return get_users(array(
@@ -529,27 +538,27 @@ class BUA_User_Profile
                     <span class="dashicons dashicons-shield"></span>
                 </div>
                 <div class="bua-dash-header-info">
-                    <h3><?php _e('User Block Overview', 'block-user-account'); ?></h3>
-                    <p><?php _e('Real-time account management summary', 'block-user-account'); ?></p>
+                    <h3><?php esc_html_e('User Block Overview', 'block-user-account'); ?></h3>
+                    <p><?php esc_html_e('Real-time account management summary', 'block-user-account'); ?></p>
                 </div>
             </div>
 
             <div class="bua-dash-stats">
                 <div class="bua-dash-stat-card">
                     <div class="bua-dash-stat-number bua-dash-blocked"><?php echo esc_html($blocked_count); ?></div>
-                    <div class="bua-dash-stat-label"><?php _e('Blocked Users', 'block-user-account'); ?></div>
+                    <div class="bua-dash-stat-label"><?php esc_html_e('Blocked Users', 'block-user-account'); ?></div>
                 </div>
                 <div class="bua-dash-stat-card">
                     <div class="bua-dash-stat-number bua-dash-expiring"><?php echo esc_html(count($expiring_soon)); ?></div>
-                    <div class="bua-dash-stat-label"><?php _e('Expiring Soon', 'block-user-account'); ?></div>
+                    <div class="bua-dash-stat-label"><?php esc_html_e('Expiring Soon', 'block-user-account'); ?></div>
                 </div>
                 <div class="bua-dash-stat-card">
                     <div class="bua-dash-stat-number bua-dash-logs"><?php echo esc_html($total_logs); ?></div>
-                    <div class="bua-dash-stat-label"><?php _e('Total Logs', 'block-user-account'); ?></div>
+                    <div class="bua-dash-stat-label"><?php esc_html_e('Total Logs', 'block-user-account'); ?></div>
                 </div>
                 <div class="bua-dash-stat-card">
                     <div class="bua-dash-stat-number bua-dash-actions"><?php echo esc_html($stats['total_blocks'] + $stats['total_unblocks']); ?></div>
-                    <div class="bua-dash-stat-label"><?php _e('Actions This Week', 'block-user-account'); ?></div>
+                    <div class="bua-dash-stat-label"><?php esc_html_e('Actions This Week', 'block-user-account'); ?></div>
                 </div>
             </div>
 
@@ -557,7 +566,7 @@ class BUA_User_Profile
                 <div class="bua-dash-section">
                     <div class="bua-dash-section-title">
                         <span class="dashicons dashicons-clock"></span>
-                        <?php _e('Expiring Soon', 'block-user-account'); ?>
+                        <?php esc_html_e('Expiring Soon', 'block-user-account'); ?>
                     </div>
                     <ul class="bua-dash-list">
                         <?php foreach ($expiring_soon as $user):
@@ -567,19 +576,27 @@ class BUA_User_Profile
                             $days = floor($remaining / DAY_IN_SECONDS);
 
                             if ($hours < 24) {
-                                $time_text = sprintf(__('%d hours', 'block-user-account'), $hours);
+                                $time_text = sprintf(
+                                    /* translators: %d: number of hours. */
+                                    __('%d hours', 'block-user-account'),
+                                    $hours
+                                );
                                 $time_class = 'bua-time-critical';
                             } else {
-                                $time_text = sprintf(__('%d days', 'block-user-account'), $days);
+                                $time_text = sprintf(
+                                    /* translators: %d: number of days. */
+                                    __('%d days', 'block-user-account'),
+                                    $days
+                                );
                                 $time_class = 'bua-time-warning';
                             }
                         ?>
                             <li>
                                 <?php echo get_avatar($user->ID, 16, '', '', array('class' => 'bua-dash-avatar')); ?>
-                                <a href="<?php echo get_edit_user_link($user->ID); ?>" class="bua-dash-user-link">
+                                <a href="<?php echo esc_url(get_edit_user_link($user->ID)); ?>" class="bua-dash-user-link">
                                     <?php echo esc_html($user->display_name); ?>
                                 </a>
-                                <span class="bua-dash-time-remaining <?php echo $time_class; ?>">
+                                <span class="bua-dash-time-remaining <?php echo esc_attr($time_class); ?>">
                                     — <?php echo esc_html($time_text); ?>
                                 </span>
                             </li>
@@ -591,7 +608,7 @@ class BUA_User_Profile
             <?php if (!empty($recent_blocks)): ?>
                 <div class="bua-dash-section">
                     <div class="bua-dash-section-title">
-                        <?php _e('Recent Activity', 'block-user-account'); ?>
+                        <?php esc_html_e('Recent Activity', 'block-user-account'); ?>
                     </div>
                     <ul class="bua-dash-list">
                         <?php foreach ($recent_blocks as $activity):
@@ -607,12 +624,12 @@ class BUA_User_Profile
                             }
                         ?>
                             <li>
-                                <span class="bua-dash-action-badge <?php echo $badge_class; ?>">
+                                <span class="bua-dash-action-badge <?php echo esc_attr($badge_class); ?>">
                                     <?php echo esc_html($action_label); ?>
                                 </span>
                                 <strong><?php echo esc_html($user_name); ?></strong>
                                 <span class="bua-dash-meta">
-                                    — <?php echo human_time_diff(strtotime($activity->timestamp), current_time('timestamp')) . ' ' . __('ago', 'block-user-account'); ?>
+                                    — <?php echo esc_html(human_time_diff(strtotime($activity->timestamp), current_time('timestamp'))) . ' ' . esc_html__('ago', 'block-user-account'); ?>
                                 </span>
                                 <?php if (!empty($activity->reason)): ?>
                                     <br><span class="bua-dash-reason">📝 <?php echo esc_html($activity->reason); ?></span>
@@ -624,19 +641,19 @@ class BUA_User_Profile
             <?php else: ?>
                 <div class="bua-dash-empty">
                     <span class="dashicons dashicons-clock"></span>
-                    <p><?php _e('No recent activity', 'block-user-account'); ?></p>
+                    <p><?php esc_html_e('No recent activity', 'block-user-account'); ?></p>
                 </div>
             <?php endif; ?>
 
             <div class="bua-dash-footer">
-                <a href="<?php echo admin_url('users.php?bua_filter=blocked'); ?>" class="button">
-                    <span class="dashicons dashicons-lock"></span> <?php _e('Blocked Users', 'block-user-account'); ?>
+                <a href="<?php echo esc_url(admin_url('users.php?bua_filter=blocked')); ?>" class="button">
+                    <span class="dashicons dashicons-lock"></span> <?php esc_html_e('Blocked Users', 'block-user-account'); ?>
                 </a>
-                <a href="<?php echo admin_url('users.php'); ?>" class="button">
-                    <span class="dashicons dashicons-admin-users"></span> <?php _e('All Users', 'block-user-account'); ?>
+                <a href="<?php echo esc_url(admin_url('users.php')); ?>" class="button">
+                    <span class="dashicons dashicons-admin-users"></span> <?php esc_html_e('All Users', 'block-user-account'); ?>
                 </a>
-                <a href="<?php echo admin_url('options-general.php?page=block-user-account-settings'); ?>" class="button">
-                    <span class="dashicons dashicons-admin-settings"></span> <?php _e('Settings', 'block-user-account'); ?>
+                <a href="<?php echo esc_url(admin_url('options-general.php?page=block-user-account-settings')); ?>" class="button">
+                    <span class="dashicons dashicons-admin-settings"></span> <?php esc_html_e('Settings', 'block-user-account'); ?>
                 </a>
             </div>
         </div>

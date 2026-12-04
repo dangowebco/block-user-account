@@ -126,19 +126,19 @@ class BUA_Logger
 
         switch ($period) {
             case 'today':
-                $date = date('Y-m-d');
+                $date = gmdate('Y-m-d');
                 break;
             case 'week':
-                $date = date('Y-m-d', strtotime('-7 days'));
+                $date = gmdate('Y-m-d', strtotime('-7 days'));
                 break;
             case 'month':
-                $date = date('Y-m-d', strtotime('-30 days'));
+                $date = gmdate('Y-m-d', strtotime('-30 days'));
                 break;
             case 'year':
-                $date = date('Y-m-d', strtotime('-365 days'));
+                $date = gmdate('Y-m-d', strtotime('-365 days'));
                 break;
             default:
-                $date = date('Y-m-d', strtotime('-30 days'));
+                $date = gmdate('Y-m-d', strtotime('-30 days'));
         }
 
         $stats = array(
@@ -224,7 +224,7 @@ class BUA_Logger
         global $wpdb;
         $table_name = $wpdb->prefix . 'bua_activity_log';
 
-        $date = date('Y-m-d H:i:s', strtotime("-{$days} days"));
+        $date = gmdate('Y-m-d H:i:s', strtotime("-{$days} days"));
 
         $deleted = $wpdb->query($wpdb->prepare(
             "DELETE FROM $table_name WHERE timestamp < %s",
@@ -351,11 +351,13 @@ class BUA_Logger
     {
         $ip = '';
 
-        if (!empty($_SERVER['HTTP_CLIENT_IP'])) {
+        // Headers like HTTP_CLIENT_IP / HTTP_X_FORWARDED_FOR can be spoofed,
+        // so only accept values that are valid IP addresses.
+        if (!empty($_SERVER['HTTP_CLIENT_IP']) && filter_var($_SERVER['HTTP_CLIENT_IP'], FILTER_VALIDATE_IP)) {
             $ip = $_SERVER['HTTP_CLIENT_IP'];
-        } elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
+        } elseif (!empty($_SERVER['HTTP_X_FORWARDED_FOR']) && filter_var($_SERVER['HTTP_X_FORWARDED_FOR'], FILTER_VALIDATE_IP)) {
             $ip = $_SERVER['HTTP_X_FORWARDED_FOR'];
-        } elseif (!empty($_SERVER['REMOTE_ADDR'])) {
+        } elseif (!empty($_SERVER['REMOTE_ADDR']) && filter_var($_SERVER['REMOTE_ADDR'], FILTER_VALIDATE_IP)) {
             $ip = $_SERVER['REMOTE_ADDR'];
         }
 

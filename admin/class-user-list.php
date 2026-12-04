@@ -170,9 +170,17 @@ class BUA_User_List
         $hours = floor(($diff % DAY_IN_SECONDS) / HOUR_IN_SECONDS);
 
         if ($days > 0) {
-            $time_left = sprintf(__('%d days', 'block-user-account'), $days);
+            $time_left = sprintf(
+                /* translators: %d: number of days. */
+                __('%d days', 'block-user-account'),
+                $days
+            );
         } elseif ($hours > 0) {
-            $time_left = sprintf(__('%d hours', 'block-user-account'), $hours);
+            $time_left = sprintf(
+                /* translators: %d: number of hours. */
+                __('%d hours', 'block-user-account'),
+                $hours
+            );
         } else {
             $time_left = __('Less than 1 hour', 'block-user-account');
         }
@@ -253,21 +261,21 @@ class BUA_User_List
         $current_status = isset($_GET['bua_filter']) ? sanitize_text_field($_GET['bua_filter']) : '';
 ?>
         <select name="bua_filter" id="bua-filter" class="bua-filter-dropdown">
-            <option value=""><?php _e('All Account Statuses', 'block-user-account'); ?></option>
+            <option value=""><?php esc_html_e('All Account Statuses', 'block-user-account'); ?></option>
             <option value="active" <?php selected($current_status, 'active'); ?>>
-                <?php _e('Active Accounts', 'block-user-account'); ?>
+                <?php esc_html_e('Active Accounts', 'block-user-account'); ?>
             </option>
             <option value="blocked" <?php selected($current_status, 'blocked'); ?>>
-                <?php _e('Blocked Accounts', 'block-user-account'); ?>
+                <?php esc_html_e('Blocked Accounts', 'block-user-account'); ?>
             </option>
             <option value="permanent" <?php selected($current_status, 'permanent'); ?>>
-                <?php _e('Permanently Blocked', 'block-user-account'); ?>
+                <?php esc_html_e('Permanently Blocked', 'block-user-account'); ?>
             </option>
             <option value="temporary" <?php selected($current_status, 'temporary'); ?>>
-                <?php _e('Temporarily Blocked', 'block-user-account'); ?>
+                <?php esc_html_e('Temporarily Blocked', 'block-user-account'); ?>
             </option>
             <option value="expired" <?php selected($current_status, 'expired'); ?>>
-                <?php _e('Expired Blocks', 'block-user-account'); ?>
+                <?php esc_html_e('Expired Blocks', 'block-user-account'); ?>
             </option>
         </select>
         <input type="submit" name="bua_filter_submit" class="button" value="<?php esc_attr_e('Filter', 'block-user-account'); ?>">
@@ -392,16 +400,16 @@ class BUA_User_List
         if ($is_blocked) {
             $actions['bua_unblock'] = sprintf(
                 '<a href="#" class="bua-row-action" data-user-id="%d" data-action="unblock" data-nonce="%s">%s</a>',
-                $user->ID,
-                $nonce,
-                __('Unblock', 'block-user-account')
+                esc_attr($user->ID),
+                esc_attr($nonce),
+                esc_html__('Unblock', 'block-user-account')
             );
         } else {
             $actions['bua_block'] = sprintf(
                 '<a href="#" class="bua-row-action" data-user-id="%d" data-action="block" data-nonce="%s">%s</a>',
-                $user->ID,
-                $nonce,
-                __('Block', 'block-user-account')
+                esc_attr($user->ID),
+                esc_attr($nonce),
+                esc_html__('Block', 'block-user-account')
             );
         }
 

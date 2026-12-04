@@ -196,8 +196,11 @@ class BUA_Block_Manager
         }
 
         $notices = array(
-            'bua_blocked'      => __('%d user(s) blocked successfully.', 'block-user-account'),
+            /* translators: %d: number of users. */
+            'bua_blocked'       => __('%d user(s) blocked successfully.', 'block-user-account'),
+            /* translators: %d: number of users. */
             'bua_temp_blocked'  => __('%d user(s) temporarily blocked for 30 days.', 'block-user-account'),
+            /* translators: %d: number of users. */
             'bua_unblocked'     => __('%d user(s) unblocked successfully.', 'block-user-account'),
         );
 
@@ -206,7 +209,7 @@ class BUA_Block_Manager
                 $count = intval($_GET[$param]);
                 printf(
                     '<div class="notice notice-success is-dismissible"><p>%s</p></div>',
-                    sprintf($message, $count)
+                    esc_html(sprintf($message, $count))
                 );
             }
         }

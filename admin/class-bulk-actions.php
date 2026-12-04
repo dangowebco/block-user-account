@@ -57,7 +57,7 @@ class BUA_Bulk_Actions
     public function handle_bulk_actions($redirect_to, $action, $user_ids)
     {
         if (!current_user_can('edit_users')) {
-            wp_die(__('You do not have permission to perform this action.', 'block-user-account'));
+            wp_die(esc_html__('You do not have permission to perform this action.', 'block-user-account'));
         }
 
         $current_user_id = get_current_user_id();
@@ -84,7 +84,7 @@ class BUA_Bulk_Actions
                 break;
 
             case 'bua_block_30_days':
-                $expiry = date('Y-m-d\TH:i', strtotime('+30 days'));
+                $expiry = gmdate('Y-m-d\TH:i', strtotime('+30 days'));
 
                 foreach ($user_ids as $user_id) {
                     if ($user_id == $current_user_id) {
@@ -103,7 +103,7 @@ class BUA_Bulk_Actions
                 break;
 
             case 'bua_block_7_days':
-                $expiry = date('Y-m-d\TH:i', strtotime('+7 days'));
+                $expiry = gmdate('Y-m-d\TH:i', strtotime('+7 days'));
 
                 foreach ($user_ids as $user_id) {
                     if ($user_id == $current_user_id) {
@@ -122,7 +122,7 @@ class BUA_Bulk_Actions
                 break;
 
             case 'bua_block_1_day':
-                $expiry = date('Y-m-d\TH:i', strtotime('+1 day'));
+                $expiry = gmdate('Y-m-d\TH:i', strtotime('+1 day'));
 
                 foreach ($user_ids as $user_id) {
                     if ($user_id == $current_user_id) {
@@ -269,10 +269,15 @@ class BUA_Bulk_Actions
         $errors     = isset($_GET['bua_errors']) ? intval($_GET['bua_errors']) : 0;
 
         $messages = array(
+            /* translators: %d: number of users. */
             'permanent_blocked' => __('%d user(s) permanently blocked.', 'block-user-account'),
+            /* translators: %d: number of users. */
             'temp30_blocked'    => __('%d user(s) blocked for 30 days.', 'block-user-account'),
+            /* translators: %d: number of users. */
             'temp7_blocked'     => __('%d user(s) blocked for 7 days.', 'block-user-account'),
+            /* translators: %d: number of users. */
             'temp1_blocked'     => __('%d user(s) blocked for 1 day.', 'block-user-account'),
+            /* translators: %d: number of users. */
             'unblocked'         => __('%d user(s) unblocked successfully.', 'block-user-account')
         );
 
@@ -284,12 +289,20 @@ class BUA_Bulk_Actions
         $message = sprintf($messages[$result], $processed);
 
         if ($skipped > 0) {
-            $message .= ' ' . sprintf(__('%d user(s) skipped.', 'block-user-account'), $skipped);
+            $message .= ' ' . sprintf(
+                /* translators: %d: number of users. */
+                __('%d user(s) skipped.', 'block-user-account'),
+                $skipped
+            );
         }
 
         if ($errors > 0) {
             $type     = 'warning';
-            $message .= ' ' . sprintf(__('%d user(s) failed to process.', 'block-user-account'), $errors);
+            $message .= ' ' . sprintf(
+                /* translators: %d: number of users. */
+                __('%d user(s) failed to process.', 'block-user-account'),
+                $errors
+            );
         }
 
         printf(
@@ -330,11 +343,26 @@ class BUA_Bulk_Actions
                     }
 
                     var messages = {
-                        'bua_block_permanent': '<?php echo esc_js(__('Are you sure you want to permanently block %d user(s)? They will not be able to login until manually unblocked.', 'block-user-account')); ?>',
-                        'bua_block_30_days': '<?php echo esc_js(__('Are you sure you want to block %d user(s) for 30 days?', 'block-user-account')); ?>',
-                        'bua_block_7_days': '<?php echo esc_js(__('Are you sure you want to block %d user(s) for 7 days?', 'block-user-account')); ?>',
-                        'bua_block_1_day': '<?php echo esc_js(__('Are you sure you want to block %d user(s) for 1 day?', 'block-user-account')); ?>',
-                        'bua_unblock_users': '<?php echo esc_js(__('Are you sure you want to unblock %d user(s)?', 'block-user-account')); ?>'
+                        'bua_block_permanent': '<?php echo esc_js(
+                            /* translators: %d: number of users. */
+                            __('Are you sure you want to permanently block %d user(s)? They will not be able to login until manually unblocked.', 'block-user-account')
+                        ); ?>',
+                        'bua_block_30_days': '<?php echo esc_js(
+                            /* translators: %d: number of users. */
+                            __('Are you sure you want to block %d user(s) for 30 days?', 'block-user-account')
+                        ); ?>',
+                        'bua_block_7_days': '<?php echo esc_js(
+                            /* translators: %d: number of users. */
+                            __('Are you sure you want to block %d user(s) for 7 days?', 'block-user-account')
+                        ); ?>',
+                        'bua_block_1_day': '<?php echo esc_js(
+                            /* translators: %d: number of users. */
+                            __('Are you sure you want to block %d user(s) for 1 day?', 'block-user-account')
+                        ); ?>',
+                        'bua_unblock_users': '<?php echo esc_js(
+                            /* translators: %d: number of users. */
+                            __('Are you sure you want to unblock %d user(s)?', 'block-user-account')
+                        ); ?>'
                     };
 
                     var message = messages[action].replace('%d', selectedUsers);
@@ -386,13 +414,18 @@ class BUA_Bulk_Actions
 
         wp_localize_script('bua-bulk-actions-script', 'buaBulkActions', array(
             'i18n' => array(
-                'select_users'         => __('Please select at least one user.', 'block-user-account'),
-                'confirm_permanent'    => __('Are you sure you want to permanently block %d user(s)?', 'block-user-account'),
-                'confirm_temp_30'      => __('Are you sure you want to block %d user(s) for 30 days?', 'block-user-account'),
-                'confirm_temp_7'       => __('Are you sure you want to block %d user(s) for 7 days?', 'block-user-account'),
-                'confirm_temp_1'       => __('Are you sure you want to block %d user(s) for 1 day?', 'block-user-account'),
-                'confirm_unblock'      => __('Are you sure you want to unblock %d user(s)?', 'block-user-account'),
-                'processing'           => __('Processing bulk action...', 'block-user-account')
+                'select_users'      => __('Please select at least one user.', 'block-user-account'),
+                /* translators: %d: number of users. */
+                'confirm_permanent' => __('Are you sure you want to permanently block %d user(s)?', 'block-user-account'),
+                /* translators: %d: number of users. */
+                'confirm_temp_30'   => __('Are you sure you want to block %d user(s) for 30 days?', 'block-user-account'),
+                /* translators: %d: number of users. */
+                'confirm_temp_7'    => __('Are you sure you want to block %d user(s) for 7 days?', 'block-user-account'),
+                /* translators: %d: number of users. */
+                'confirm_temp_1'    => __('Are you sure you want to block %d user(s) for 1 day?', 'block-user-account'),
+                /* translators: %d: number of users. */
+                'confirm_unblock'   => __('Are you sure you want to unblock %d user(s)?', 'block-user-account'),
+                'processing'        => __('Processing bulk action...', 'block-user-account')
             )
         ));
     }
@@ -410,16 +443,16 @@ class BUA_Bulk_Actions
 
         switch ($period) {
             case 'today':
-                $date = date('Y-m-d');
+                $date = gmdate('Y-m-d');
                 break;
             case 'week':
-                $date = date('Y-m-d', strtotime('-7 days'));
+                $date = gmdate('Y-m-d', strtotime('-7 days'));
                 break;
             case 'month':
-                $date = date('Y-m-d', strtotime('-30 days'));
+                $date = gmdate('Y-m-d', strtotime('-30 days'));
                 break;
             default:
-                $date = date('Y-m-d', strtotime('-30 days'));
+                $date = gmdate('Y-m-d', strtotime('-30 days'));
         }
 
         $stats = array(

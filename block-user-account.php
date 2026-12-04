@@ -1,16 +1,16 @@
 <?php
 
 /**
- * Plugin Name: Beleka - Block User Account
+ * Plugin Name: Belaka - Block User Account
  * Plugin URI: https://dangoweb.ir/product/buacc-wordpress-user-block-plugin/
  * Description: Advanced user account management - Block users temporarily or permanently with custom messages, email notifications, activity logs and bulk actions
- * Version: 2.0.2
+ * Version: 2.1.0
  * Author: DangoWeb
  * Author URI: https://dangoweb.ir
  * Text Domain: block-user-account
  * Domain Path: /languages
- * Requires at least: 5.0
- * Requires PHP: 7.2
+ * Requires at least: 6.5
+ * Requires PHP: 7.4
  * License: GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  */
@@ -20,7 +20,7 @@ defined('ABSPATH') || exit;
 /**
  * Define plugin constants
  */
-define('BUA_VERSION', '2.0.2');
+define('BUA_VERSION', '2.1.0');
 define('BUA_PLUGIN_FILE', __FILE__);
 define('BUA_PLUGIN_DIR', plugin_dir_path(__FILE__));
 define('BUA_PLUGIN_URL', plugin_dir_url(__FILE__));
@@ -163,7 +163,11 @@ final class Block_User_Account
             'title'  => sprintf(
                 '<span class="ab-icon dashicons dashicons-shield" style="top:2px;"></span>' .
                     '<span class="ab-label">%s</span>',
-                sprintf(__('Blocked (%d)', 'block-user-account'), $blocked_count)
+                sprintf(
+                    /* translators: %d: number of blocked users. */
+                    __('Blocked (%d)', 'block-user-account'),
+                    $blocked_count
+                )
             ),
             'href'   => admin_url('users.php?bua_filter=blocked'),
             'parent' => null
@@ -319,7 +323,7 @@ final class Block_User_Account
      */
     public function __wakeup()
     {
-        wp_die(__('Cannot unserialize singleton', 'block-user-account'));
+        wp_die(esc_html__('Cannot unserialize singleton', 'block-user-account'));
     }
 }
 
@@ -362,9 +366,9 @@ add_action('admin_init', function () {
 
     nocache_headers();
     header('Content-Type: text/csv; charset=utf-8');
-    header('Content-Disposition: attachment; filename="bua-logs-' . date('Y-m-d') . '.csv"');
+    header('Content-Disposition: attachment; filename="bua-logs-' . gmdate('Y-m-d') . '.csv"');
 
-    echo $csv;
+    echo $csv; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Raw CSV file download, not HTML output.
     exit;
 });
 

@@ -2,13 +2,13 @@
 Contributors: dangoweb
 Tags: block user, ban user, disable account, user management, account suspension
 Requires at least: 6.5
-Tested up to: 7.1
-Stable tag: 2.0.2
+Tested up to: 7.2
+Stable tag: 2.1.0
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Easily block WordPress user accounts temporarily or permanently. Restrict login, REST API, and authentication access, revoke active sessions, customize messages, send email notifications, and monitor blocking activities.
+Easily block WordPress users temporarily or permanently. Restrict login, REST API, and authentication access, and revoke active sessions.
 
 == Description ==
 
@@ -239,8 +239,8 @@ Plugin settings and additional management tools are available under 'Settings > 
 
 == Changelog ==
 
-= 2.0.2 =
-* Improved user interface.
+= 2.1.0 =
+* Fixing reported issues
 
 = 2.0.1 =
 * Fixed REST API authentication bypass for blocked users (security fix).

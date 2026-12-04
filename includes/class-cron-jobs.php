@@ -97,7 +97,7 @@ class BUA_Cron_Jobs
         }
 
         $now = time();
-        $now_formatted = date('Y-m-d H:i:s', $now);
+        $now_formatted = gmdate('Y-m-d H:i:s', $now);
 
         foreach ($blocked_users as $user_id) {
             $expiry = get_user_meta($user_id, 'block_expiry_date', true);
@@ -157,7 +157,8 @@ class BUA_Cron_Jobs
         $stats = $this->get_daily_stats();
 
         $subject = sprintf(
-            __('[%s] Daily Block Report - %s', 'block-user-account'),
+            /* translators: %1$s: site name, %2$s: date. */
+            __('[%1$s] Daily Block Report - %2$s', 'block-user-account'),
             get_bloginfo('name'),
             date_i18n(get_option('date_format'))
         );
@@ -187,9 +188,10 @@ class BUA_Cron_Jobs
         $stats = $this->get_weekly_stats();
 
         $subject = sprintf(
-            __('[%s] Weekly Block Summary - Week %s', 'block-user-account'),
+            /* translators: %1$s: site name, %2$s: week number. */
+            __('[%1$s] Weekly Block Summary - Week %2$s', 'block-user-account'),
             get_bloginfo('name'),
-            date('W')
+            gmdate('W')
         );
 
         $message = $this->build_report_email($stats, 'weekly');
@@ -220,8 +222,8 @@ class BUA_Cron_Jobs
      */
     private function get_daily_stats()
     {
-        $yesterday = date('Y-m-d', strtotime('-1 day'));
-        $today = date('Y-m-d');
+        $yesterday = gmdate('Y-m-d', strtotime('-1 day'));
+        $today = gmdate('Y-m-d');
 
         $stats = array(
             'period'            => __('Last 24 Hours', 'block-user-account'),
@@ -244,11 +246,12 @@ class BUA_Cron_Jobs
      */
     private function get_weekly_stats()
     {
-        $week_start = date('Y-m-d', strtotime('last Monday'));
-        $week_end = date('Y-m-d', strtotime('next Sunday'));
+        $week_start = gmdate('Y-m-d', strtotime('last Monday'));
+        $week_end = gmdate('Y-m-d', strtotime('next Sunday'));
 
         $stats = array(
-            'period'            => sprintf(__('Week %s (%s - %s)', 'block-user-account'), date('W'), $week_start, $week_end),
+            /* translators: %1$s: week number, %2$s: start date, %3$s: end date. */
+            'period'            => sprintf(__('Week %1$s (%2$s - %3$s)', 'block-user-account'), gmdate('W'), $week_start, $week_end),
             'currently_blocked' => BUA_Logger::get_blocked_users_count(),
             'blocked_this_week' => $this->count_actions(array('user_blocked', 'bulk_blocked', 'quick_blocked', 'temp_blocked'), $week_start),
             'unblocked_this_week' => $this->count_actions(array('user_unblocked', 'bulk_unblocked', 'quick_unblocked', 'auto_unblock', 'auto_unblock_cron'), $week_start),
@@ -271,15 +274,19 @@ class BUA_Cron_Jobs
         global $wpdb;
         $table_name = $wpdb->prefix . 'bua_activity_log';
 
-        $placeholders = array_fill(0, count($actions), '%s');
+        // Build the IN (...) placeholders and bind all values via $wpdb->prepare().
+        $in_clause = implode(',', array_fill(0, count($actions), '%s'));
+        $params    = array_merge($actions, array($since . ' 00:00:00'));
 
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- All values are bound via $wpdb->prepare() below.
         $query = $wpdb->prepare(
-            "SELECT COUNT(*) FROM $table_name 
-             WHERE action IN (" . implode(',', $placeholders) . ") 
+            "SELECT COUNT(*) FROM {$table_name} 
+             WHERE action IN ({$in_clause}) 
              AND timestamp >= %s",
-            array_merge($actions, array($since . ' 00:00:00'))
+            $params
         );
 
+        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- The query is fully prepared with $wpdb->prepare().
         return intval($wpdb->get_var($query));
     }
 
@@ -291,7 +298,7 @@ class BUA_Cron_Jobs
      */
     private function get_expiring_soon_count($days = 2)
     {
-        $future = date('Y-m-d H:i:s', strtotime("+{$days} days"));
+        $future = gmdate('Y-m-d H:i:s', strtotime("+{$days} days"));
         $now = current_time('mysql');
 
         $users = get_users(array(
@@ -422,54 +429,54 @@ class BUA_Cron_Jobs
         <body>
             <div class="container">
                 <div class="header">
-                    <h2><?php echo $type === 'daily' ? __('Daily Block Report', 'block-user-account') : __('Weekly Block Summary', 'block-user-account'); ?></h2>
+                    <h2><?php echo $type === 'daily' ? esc_html__('Daily Block Report', 'block-user-account') : esc_html__('Weekly Block Summary', 'block-user-account'); ?></h2>
                     <p><?php echo esc_html($stats['period']); ?></p>
                 </div>
                 <div class="content">
                     <div class="stats-grid">
                         <div class="stat-box blocked">
-                            <div class="stat-label"><?php _e('Currently Blocked', 'block-user-account'); ?></div>
+                            <div class="stat-label"><?php esc_html_e('Currently Blocked', 'block-user-account'); ?></div>
                             <div class="stat-value"><?php echo esc_html($stats['currently_blocked']); ?></div>
                         </div>
 
                         <?php if (isset($stats['blocked_today'])): ?>
                             <div class="stat-box blocked">
-                                <div class="stat-label"><?php _e('Blocked Today', 'block-user-account'); ?></div>
+                                <div class="stat-label"><?php esc_html_e('Blocked Today', 'block-user-account'); ?></div>
                                 <div class="stat-value"><?php echo esc_html($stats['blocked_today']); ?></div>
                             </div>
                         <?php endif; ?>
 
                         <?php if (isset($stats['blocked_this_week'])): ?>
                             <div class="stat-box blocked">
-                                <div class="stat-label"><?php _e('Blocked This Week', 'block-user-account'); ?></div>
+                                <div class="stat-label"><?php esc_html_e('Blocked This Week', 'block-user-account'); ?></div>
                                 <div class="stat-value"><?php echo esc_html($stats['blocked_this_week']); ?></div>
                             </div>
                         <?php endif; ?>
 
                         <?php if (isset($stats['unblocked_today'])): ?>
                             <div class="stat-box unblocked">
-                                <div class="stat-label"><?php _e('Unblocked Today', 'block-user-account'); ?></div>
+                                <div class="stat-label"><?php esc_html_e('Unblocked Today', 'block-user-account'); ?></div>
                                 <div class="stat-value"><?php echo esc_html($stats['unblocked_today']); ?></div>
                             </div>
                         <?php endif; ?>
 
                         <?php if (isset($stats['auto_unblocked'])): ?>
                             <div class="stat-box auto">
-                                <div class="stat-label"><?php _e('Auto Unblocked', 'block-user-account'); ?></div>
+                                <div class="stat-label"><?php esc_html_e('Auto Unblocked', 'block-user-account'); ?></div>
                                 <div class="stat-value"><?php echo esc_html($stats['auto_unblocked']); ?></div>
                             </div>
                         <?php endif; ?>
 
                         <?php if (isset($stats['failed_attempts'])): ?>
                             <div class="stat-box">
-                                <div class="stat-label"><?php _e('Failed Attempts', 'block-user-account'); ?></div>
+                                <div class="stat-label"><?php esc_html_e('Failed Attempts', 'block-user-account'); ?></div>
                                 <div class="stat-value"><?php echo esc_html($stats['failed_attempts']); ?></div>
                             </div>
                         <?php endif; ?>
 
                         <?php if ($stats['expiring_soon'] > 0): ?>
                             <div class="stat-box auto">
-                                <div class="stat-label"><?php _e('Expiring Soon', 'block-user-account'); ?></div>
+                                <div class="stat-label"><?php esc_html_e('Expiring Soon', 'block-user-account'); ?></div>
                                 <div class="stat-value"><?php echo esc_html($stats['expiring_soon']); ?></div>
                             </div>
                         <?php endif; ?>
@@ -477,13 +484,18 @@ class BUA_Cron_Jobs
 
                     <?php if ($stats['expiring_soon'] > 0): ?>
                         <div class="alert">
-                            <strong><?php _e('Attention:', 'block-user-account'); ?></strong>
-                            <?php printf(__('%d user(s) will be automatically unblocked within the next %d days.', 'block-user-account'), $stats['expiring_soon'], 2); ?>
+                            <strong><?php esc_html_e('Attention:', 'block-user-account'); ?></strong>
+                            <?php echo esc_html(sprintf(
+                                /* translators: %1$d: number of users, %2$d: number of days. */
+                                __('%1$d user(s) will be automatically unblocked within the next %2$d days.', 'block-user-account'),
+                                $stats['expiring_soon'],
+                                2
+                            )); ?>
                         </div>
                     <?php endif; ?>
 
                     <?php if (isset($stats['recent_activities']) && !empty($stats['recent_activities'])): ?>
-                        <h3><?php _e('Recent Activities', 'block-user-account'); ?></h3>
+                        <h3><?php esc_html_e('Recent Activities', 'block-user-account'); ?></h3>
                         <ul class="activity-list">
                             <?php foreach (array_slice($stats['recent_activities'], 0, 5) as $activity):
                                 $user = get_userdata($activity->user_id);
@@ -493,22 +505,26 @@ class BUA_Cron_Jobs
                                     <strong><?php echo esc_html($user_name); ?></strong>
                                     — <?php echo esc_html(BUA_Logger::get_action_label($activity->action)); ?>
                                     <br>
-                                    <small><?php echo human_time_diff(strtotime($activity->timestamp), current_time('timestamp')) . ' ' . __('ago', 'block-user-account'); ?></small>
+                                    <small><?php echo esc_html(human_time_diff(strtotime($activity->timestamp), current_time('timestamp'))) . ' ' . esc_html__('ago', 'block-user-account'); ?></small>
                                 </li>
                             <?php endforeach; ?>
                         </ul>
                     <?php endif; ?>
 
                     <p style="text-align: center; margin-top: 30px;">
-                        <a href="<?php echo admin_url('users.php'); ?>"
+                        <a href="<?php echo esc_url(admin_url('users.php')); ?>"
                             style="background: #3498db; color: #fff; padding: 12px 25px; text-decoration: none; border-radius: 3px; display: inline-block;">
-                            <?php _e('View All Users', 'block-user-account'); ?>
+                            <?php esc_html_e('View All Users', 'block-user-account'); ?>
                         </a>
                     </p>
                 </div>
                 <div class="footer">
-                    <p><?php printf(__('Automated report from %s', 'block-user-account'), get_bloginfo('name')); ?></p>
-                    <p><?php _e('To disable these reports, go to Block User Account settings.', 'block-user-account'); ?></p>
+                    <p><?php echo esc_html(sprintf(
+                        /* translators: %s: site name. */
+                        __('Automated report from %s', 'block-user-account'),
+                        get_bloginfo('name')
+                    )); ?></p>
+                    <p><?php esc_html_e('To disable these reports, go to Block User Account settings.', 'block-user-account'); ?></p>
                 </div>
             </div>
         </body>
@@ -528,12 +544,14 @@ class BUA_Cron_Jobs
         $admin_email = get_option('admin_email');
 
         $subject = sprintf(
-            __('[%s] %d User(s) Automatically Unblocked', 'block-user-account'),
+            /* translators: %1$s: site name, %2$d: number of users. */
+            __('[%1$s] %2$d User(s) Automatically Unblocked', 'block-user-account'),
             get_bloginfo('name'),
             $count
         );
 
         $message = sprintf(
+            /* translators: %d: number of users. */
             __('The cron job has automatically unblocked %d user(s) because their block period has expired.', 'block-user-account'),
             $count
         );
