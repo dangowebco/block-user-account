@@ -510,7 +510,7 @@ class BUA_Email_Notifications
                     </div>
                     <div class="content">
                         <p><?php printf(
-                             /* translators: %s: user_name. */
+                            /* translators: %s: user name. */
                             esc_html__('Hello %s,', 'block-user-account'), esc_html($data['user_name'])); ?></p>
 
                         <div class="alert">

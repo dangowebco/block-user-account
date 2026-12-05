@@ -107,15 +107,7 @@ final class Block_User_Account
      */
     public function load_textdomain()
     {
-        $locale = determine_locale();
-        $locale = apply_filters('plugin_locale', $locale, 'block-user-account');
-
-        unload_textdomain('block-user-account');
-
-        $loaded = load_textdomain(
-            'block-user-account',
-            BUA_PLUGIN_DIR . 'languages/block-user-account-' . $locale . '.mo'
-        );
+      // WordPress handles translation automatically for plugins hosted on wp.org
     }
 
     /**

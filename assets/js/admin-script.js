@@ -190,6 +190,15 @@ jQuery(document).ready(function($) {
                 return;
             }
 
+            // Security hardening (Patchstack report): coerce the URL parameter
+            // to an integer and bail out on anything else, so raw input from
+            // window.location can never reach the HTML output below.
+            processed = parseInt(processed, 10);
+
+            if (isNaN(processed)) {
+                return;
+            }
+
             var messages = {
                 'permanent_blocked': processed + ' user(s) permanently blocked.',
                 'temp30_blocked': processed + ' user(s) blocked for 30 days.',
@@ -210,15 +219,21 @@ jQuery(document).ready(function($) {
          * @param {string} type    Notice type
          */
         showNotice: function(message, type) {
-            var noticeClass = 'notice-' + type + ' bua-admin-notice';
+            // Security hardening (Patchstack report): build the notice with DOM
+            // methods and insert the message via .text(), so it is never parsed
+            // as HTML by jQuery and cannot run script in the admin browser.
             var notice = $(
-                '<div class="notice ' + noticeClass + ' is-dismissible">' +
-                '<p>' + message + '</p>' +
+                '<div class="notice bua-admin-notice is-dismissible">' +
+                '<p></p>' +
                 '<button type="button" class="notice-dismiss">' +
-                '<span class="screen-reader-text">Dismiss this notice.</span>' +
+                '<span class="screen-reader-text"></span>' +
                 '</button>' +
                 '</div>'
             );
+
+            notice.addClass('notice-' + (type === 'error' ? 'error' : 'success'));
+            notice.find('p').text(message);
+            notice.find('.screen-reader-text').text('Dismiss this notice.');
 
             $('.wp-header-end').after(notice);
 

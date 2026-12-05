@@ -161,17 +161,17 @@ class BUA_Admin_Menu
             </div>
 
             <nav class="bua-settings-nav">
-                <a href="<?php echo esc_url(add_query_arg('tab', 'settings')); ?>"
+                <a href="<?php echo esc_url(add_query_arg('tab', 'settings', admin_url('options-general.php?page=block-user-account-settings'))); ?>"
                     class="bua-nav-item <?php echo $active_tab === 'settings' ? 'active' : ''; ?>">
                     <span class="dashicons dashicons-admin-generic"></span>
                     <span class="bua-nav-label"><?php esc_html_e('Settings', 'block-user-account'); ?></span>
                 </a>
-                <a href="<?php echo esc_url(add_query_arg('tab', 'statistics')); ?>"
+                <a href="<?php echo esc_url(add_query_arg('tab', 'statistics', admin_url('options-general.php?page=block-user-account-settings'))); ?>"
                     class="bua-nav-item <?php echo $active_tab === 'statistics' ? 'active' : ''; ?>">
                     <span class="dashicons dashicons-chart-bar"></span>
                     <span class="bua-nav-label"><?php esc_html_e('Statistics', 'block-user-account'); ?></span>
                 </a>
-                <a href="<?php echo esc_url(add_query_arg('tab', 'tools')); ?>"
+                <a href="<?php echo esc_url(add_query_arg('tab', 'tools', admin_url('options-general.php?page=block-user-account-settings'))); ?>"
                     class="bua-nav-item <?php echo $active_tab === 'tools' ? 'active' : ''; ?>">
                     <span class="dashicons dashicons-admin-tools"></span>
                     <span class="bua-nav-label"><?php esc_html_e('Tools', 'block-user-account'); ?></span>

@@ -30,7 +30,11 @@ jQuery(document).ready(function($) {
             var hash = window.location.hash;
             
             if (hash) {
-                var tab = $('.nav-tab[href="' + hash + '"]');
+                // Security hardening: match tabs by attribute value instead of
+                // concatenating the URL hash into a CSS selector string.
+                var tab = $('.nav-tab').filter(function() {
+                    return $(this).attr('href') === hash;
+                });
                 if (tab.length) {
                     $('.nav-tab').removeClass('nav-tab-active');
                     tab.addClass('nav-tab-active');

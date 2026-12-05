@@ -240,7 +240,12 @@ Plugin settings and additional management tools are available under 'Settings > 
 == Changelog ==
 
 = 2.1.0 =
-* Fixing reported issues
+* Security hardening (Patchstack report): the Settings, Statistics and Tools tab links are now built from a fixed admin_url() base URL instead of the current request URI, and are escaped with esc_url(). This fully removes the unauthenticated reflected XSS vector that could inject autofocus/onfocus attributes into the settings page navigation when a logged-in administrator opened a crafted link.
+* Security hardening (Patchstack report): the bulk-result notice in assets/js/admin-script.js now coerces the bua_processed URL parameter with parseInt() and skips non-numeric values, and showNotice() builds the notice with DOM methods and inserts the message via .text() instead of an HTML string. This removes the unauthenticated reflected DOM XSS vector on wp-admin/users.php. The tab-hash selector in admin-settings.js was hardened as well.
+* Code quality and security hardening pass: comprehensive output escaping (esc_html, esc_attr, esc_url), nonce verification on AJAX and tool actions, input sanitization, and Plugin Check compliance fixes.
+
+= 2.0.2 =
+* Improved user interface.
 
 = 2.0.1 =
 * Fixed REST API authentication bypass for blocked users (security fix).
@@ -274,8 +279,8 @@ Plugin settings and additional management tools are available under 'Settings > 
 
 == Upgrade Notice ==
 
-= 2.0.2 =
-Includes user interface improvements and all the major account management features introduced in version 2.0. Update to the latest version for the best experience.
+= 2.1.0 =
+Fixes the reported reflected XSS on the settings page and the reflected DOM XSS on the users list (Patchstack). All administrators should update as soon as possible.
 
 == Credits ==
 

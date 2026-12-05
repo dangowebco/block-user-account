@@ -237,7 +237,7 @@ class BUA_Authentication
 
         if ($user_id && get_user_meta($user_id, 'user_status', true) === 'deactive') {
             wp_logout();
-            wp_safe_redirect(wp_login_url());
+            wp_redirect(wp_login_url());
             exit;
         }
     }
