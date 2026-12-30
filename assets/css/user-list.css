@@ -11,7 +11,7 @@
 .column-bua_reason,
 .column-bua_expiry,
 .column-bua_blocked_by {
-    width: 14%;
+    width: auto;
     text-align: center;
     vertical-align: middle;
 }
@@ -35,6 +35,10 @@
     font-size: 14px;
     width: 14px;
     height: 14px;
+}
+
+.bua-badge .bua-svg {
+    vertical-align: middle;
 }
 
 .bua-badge:hover {

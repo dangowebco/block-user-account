@@ -10,32 +10,26 @@
 
 defined('WP_UNINSTALL_PLUGIN') || exit;
 
-/**
- * Load required files if not already loaded
- */
 if (!class_exists('BUA_Logger')) {
     require_once plugin_dir_path(__FILE__) . 'includes/class-logger.php';
 }
 
-/**
- * Perform uninstall cleanup
- */
 function bua_uninstall() {
     global $wpdb;
 
-    /**
-     * Check if user has permission to delete plugins
-     */
     if (!current_user_can('activate_plugins')) {
         return;
     }
 
-    /**
-     * Get all blocked users and clean their metadata
-     */
+    // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- One-time uninstall cleanup; the usermeta table is indexed on meta_key.
     $blocked_users = get_users(array(
-        'meta_key'   => 'user_status',
-        'meta_value' => 'deactive',
+        // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- One-time uninstall cleanup; the usermeta table is indexed on meta_key.
+        'meta_query' => array(
+            array(
+                'key'   => 'user_status',
+                'value' => 'deactive',
+            ),
+        ),
         'fields'     => 'ID'
     ));
 
@@ -47,9 +41,6 @@ function bua_uninstall() {
         delete_user_meta($user_id, 'blocked_date');
     }
 
-    /**
-     * Clean up any remaining user metadata that might have been left
-     */
     $meta_keys = array(
         'user_status',
         'user_status_message',
@@ -59,25 +50,25 @@ function bua_uninstall() {
     );
 
     foreach ($meta_keys as $key) {
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Uninstall cleanup; there is no cache API for this one-time operation.
         $wpdb->delete(
             $wpdb->usermeta,
+            // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- One-time uninstall cleanup; the value is a static literal.
             array('meta_key' => $key),
             array('%s')
         );
     }
 
-    /**
-     * Drop activity log table
-     */
     if (class_exists('BUA_Logger')) {
         BUA_Logger::drop_table();
     }
 
-    /**
-     * Delete all plugin options
-     */
     $options = array(
         'bua_default_message',
+        'bua_blocked_emails',
+        'bua_blocked_email_domains',
+        'bua_registration_block_message',
+        'bua_block_redirect_url',
         'bua_email_notifications',
         'bua_admin_notifications',
         'bua_log_activities',
@@ -87,21 +78,16 @@ function bua_uninstall() {
         'bua_auto_unblock',
         'bua_db_version',
         'bua_last_cleanup',
-        'bua_last_cleanup_count'
+        'bua_last_cleanup_count',
+        'bua_table_ready'
     );
 
     foreach ($options as $option) {
         delete_option($option);
     }
 
-    /**
-     * Delete any transients
-     */
     delete_transient('bua_activation_notice');
 
-    /**
-     * Clear any scheduled cron hooks
-     */
     $cron_hooks = array(
         'bua_check_expired_blocks',
         'bua_daily_report',
@@ -113,14 +99,11 @@ function bua_uninstall() {
         wp_clear_scheduled_hook($hook);
     }
 
-    /**
-     * Remove any user capabilities added by the plugin
-     */
     $roles = wp_roles()->get_names();
-    
+
     foreach ($roles as $role => $name) {
         $role_obj = get_role($role);
-        
+
         if ($role_obj) {
             $role_obj->remove_cap('block_users');
             $role_obj->remove_cap('unblock_users');
@@ -128,14 +111,8 @@ function bua_uninstall() {
         }
     }
 
-    /**
-     * Clear rewrite rules
-     */
     flush_rewrite_rules();
 
-    /**
-     * Action hook for other plugins to clean up
-     */
     do_action('bua_uninstall_complete');
 }
 

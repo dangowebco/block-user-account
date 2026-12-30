@@ -120,7 +120,7 @@ jQuery(document).ready(function($) {
             if (data.status === 'blocked') {
                 statusCell.html(
                     '<span class="bua-badge bua-perma-blocked">' +
-                    '<span class="dashicons dashicons-lock"></span> ' +
+                    buaData.icons.blocked + ' ' +
                     buaData.i18n.blocked +
                     '</span>'
                 );
@@ -133,7 +133,7 @@ jQuery(document).ready(function($) {
             } else {
                 statusCell.html(
                     '<span class="bua-badge bua-active">' +
-                    '<span class="dashicons dashicons-yes-alt"></span> ' +
+                    buaData.icons.active + ' ' +
                     buaData.i18n.active +
                     '</span>'
                 );
@@ -190,9 +190,6 @@ jQuery(document).ready(function($) {
                 return;
             }
 
-            // Security hardening (Patchstack report): coerce the URL parameter
-            // to an integer and bail out on anything else, so raw input from
-            // window.location can never reach the HTML output below.
             processed = parseInt(processed, 10);
 
             if (isNaN(processed)) {
@@ -219,9 +216,6 @@ jQuery(document).ready(function($) {
          * @param {string} type    Notice type
          */
         showNotice: function(message, type) {
-            // Security hardening (Patchstack report): build the notice with DOM
-            // methods and insert the message via .text(), so it is never parsed
-            // as HTML by jQuery and cannot run script in the admin browser.
             var notice = $(
                 '<div class="notice bua-admin-notice is-dismissible">' +
                 '<p></p>' +

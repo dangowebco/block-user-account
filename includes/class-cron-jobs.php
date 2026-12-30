@@ -85,9 +85,15 @@ class BUA_Cron_Jobs
      */
     public function check_expired_blocks()
     {
+        // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- The usermeta table is indexed on meta_key.
         $blocked_users = get_users(array(
-            'meta_key'   => 'user_status',
-            'meta_value' => 'deactive',
+            // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- The usermeta table is indexed on meta_key.
+            'meta_query' => array(
+                array(
+                    'key'   => 'user_status',
+                    'value' => 'deactive',
+                ),
+            ),
             'fields'     => 'ID',
             'number'     => -1
         ));
@@ -96,8 +102,9 @@ class BUA_Cron_Jobs
             return;
         }
 
-        $now = time();
-        $now_formatted = gmdate('Y-m-d H:i:s', $now);
+        // Block expiry values are stored as site-local time strings, so
+        // compare them against the local "now" timestamp.
+        $now = current_time('timestamp');
 
         foreach ($blocked_users as $user_id) {
             $expiry = get_user_meta($user_id, 'block_expiry_date', true);
@@ -119,24 +126,6 @@ class BUA_Cron_Jobs
                 do_action('bua_user_unblocked', $user_id);
             }
         }
-    }
-
-    /**
-     * Unblock a user and clean up metadata
-     *
-     * @param int    $user_id User ID
-     * @param string $action  Log action type
-     */
-    private function unblock_user($user_id, $action = 'auto_unblock_cron')
-    {
-        delete_user_meta($user_id, 'user_status');
-        delete_user_meta($user_id, 'user_status_message');
-        delete_user_meta($user_id, 'block_expiry_date');
-        delete_user_meta($user_id, 'blocked_by');
-        delete_user_meta($user_id, 'blocked_date');
-
-        BUA_Logger::log($user_id, $action);
-        do_action('bua_user_unblocked', $user_id);
     }
 
     /**
@@ -278,15 +267,13 @@ class BUA_Cron_Jobs
         $in_clause = implode(',', array_fill(0, count($actions), '%s'));
         $params    = array_merge($actions, array($since . ' 00:00:00'));
 
-        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- All values are bound via $wpdb->prepare() below.
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom plugin table; the table name is $wpdb-derived/static and all values (including the IN clause placeholders) are bound via $wpdb->prepare() below.
         $query = $wpdb->prepare(
-            "SELECT COUNT(*) FROM {$table_name} 
-             WHERE action IN ({$in_clause}) 
-             AND timestamp >= %s",
+            "SELECT COUNT(*) FROM {$table_name} WHERE action IN ({$in_clause}) AND timestamp >= %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is $wpdb-derived/static; all values are bound via $wpdb->prepare().
             $params
         );
 
-        // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- The query is fully prepared with $wpdb->prepare().
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.NotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom plugin table (no core cache API); the query is fully prepared above.
         return intval($wpdb->get_var($query));
     }
 
@@ -298,14 +285,21 @@ class BUA_Cron_Jobs
      */
     private function get_expiring_soon_count($days = 2)
     {
-        $future = gmdate('Y-m-d H:i:s', strtotime("+{$days} days"));
+        // Block expiry values are stored as site-local time strings.
+        $future = gmdate('Y-m-d H:i:s', current_time('timestamp') + $days * DAY_IN_SECONDS);
         $now = current_time('mysql');
 
+        // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- The usermeta table is indexed on meta_key; this admin/cron statistic is bounded by date.
         $users = get_users(array(
-            'meta_key'     => 'block_expiry_date',
-            'meta_value'   => array($now, $future),
-            'meta_compare' => 'BETWEEN',
-            'meta_type'    => 'DATETIME',
+            // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- The usermeta table is indexed on meta_key.
+            'meta_query' => array(
+                array(
+                    'key'     => 'block_expiry_date',
+                    'value'   => array($now, $future),
+                    'compare' => 'BETWEEN',
+                    'type'    => 'DATETIME',
+                ),
+            ),
             'fields'       => 'ID'
         ));
 
@@ -532,31 +526,6 @@ class BUA_Cron_Jobs
         </html>
 <?php
         return ob_get_clean();
-    }
-
-    /**
-     * Log auto unblock summary
-     *
-     * @param int $count Number of users unblocked
-     */
-    private function log_auto_unblocks($count)
-    {
-        $admin_email = get_option('admin_email');
-
-        $subject = sprintf(
-            /* translators: %1$s: site name, %2$d: number of users. */
-            __('[%1$s] %2$d User(s) Automatically Unblocked', 'block-user-account'),
-            get_bloginfo('name'),
-            $count
-        );
-
-        $message = sprintf(
-            /* translators: %d: number of users. */
-            __('The cron job has automatically unblocked %d user(s) because their block period has expired.', 'block-user-account'),
-            $count
-        );
-
-        wp_mail($admin_email, $subject, $message);
     }
 
     /**

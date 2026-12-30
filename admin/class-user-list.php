@@ -94,11 +94,11 @@ class BUA_User_List
         if ($is_blocked) {
             $expiry      = get_user_meta($user_id, 'block_expiry_date', true);
             $status_class = $expiry ? 'bua-temp-blocked' : 'bua-perma-blocked';
-            $icon         = '<span class="dashicons dashicons-lock"></span>';
+            $icon         = BUA_Icons::get('lock', array('size' => 14)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup generated and escaped internally.
             $text         = __('Blocked', 'block-user-account');
         } else {
             $status_class = 'bua-active';
-            $icon         = '<span class="dashicons dashicons-yes-alt"></span>';
+            $icon         = BUA_Icons::get('check', array('size' => 14)); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Icon markup generated and escaped internally.
             $text         = __('Active', 'block-user-account');
         }
 
@@ -229,7 +229,7 @@ class BUA_User_List
 
         return sprintf(
             '<a href="%s">%s</a>',
-            esc_url(add_query_arg('s', urlencode($admin_user->user_email), admin_url('users.php'))),
+            esc_url(add_query_arg('s', $admin_user->user_email, admin_url('users.php'))),
             esc_html($admin_user->display_name)
         );
     }
@@ -258,7 +258,8 @@ class BUA_User_List
             return;
         }
 
-        $current_status = isset($_GET['bua_filter']) ? sanitize_text_field($_GET['bua_filter']) : '';
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only list table filter; the value is sanitized below and never modifies data.
+        $current_status = isset($_GET['bua_filter']) ? sanitize_key(wp_unslash($_GET['bua_filter'])) : '';
 ?>
         <select name="bua_filter" id="bua-filter" class="bua-filter-dropdown">
             <option value=""><?php esc_html_e('All Account Statuses', 'block-user-account'); ?></option>
@@ -290,18 +291,23 @@ class BUA_User_List
      */
     public function filter_users_by_status($args)
     {
-        if (!isset($_GET['bua_filter']) || empty($_GET['bua_filter'])) {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only list table filter; the value is sanitized below and never modifies data.
+        if (!isset($_GET['bua_filter']) || '' === $_GET['bua_filter']) {
             return $args;
         }
 
-        $filter = sanitize_text_field($_GET['bua_filter']);
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only list table filter; the value is sanitized and whitelisted below.
+        $filter = sanitize_key(wp_unslash($_GET['bua_filter']));
 
         if (!isset($args['meta_query'])) {
+            // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Admin-side status filter; the usermeta table is indexed on meta_key.
             $args['meta_query'] = array();
         }
 
+        // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Admin-side status filter; the usermeta table is indexed on meta_key.
         switch ($filter) {
             case 'active':
+                // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Admin-side status filter; the usermeta table is indexed on meta_key.
                 $args['meta_query'][] = array(
                     'relation' => 'OR',
                     array(
@@ -317,6 +323,7 @@ class BUA_User_List
                 break;
 
             case 'blocked':
+                // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Admin-side status filter; the usermeta table is indexed on meta_key.
                 $args['meta_query'][] = array(
                     'key'   => 'user_status',
                     'value' => 'deactive'
@@ -324,6 +331,7 @@ class BUA_User_List
                 break;
 
             case 'permanent':
+                // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Admin-side status filter; the usermeta table is indexed on meta_key.
                 $args['meta_query'][] = array(
                     'relation' => 'AND',
                     array(
@@ -346,6 +354,7 @@ class BUA_User_List
                 break;
 
             case 'temporary':
+                // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Admin-side status filter; the usermeta table is indexed on meta_key.
                 $args['meta_query'][] = array(
                     'relation' => 'AND',
                     array(
@@ -362,6 +371,7 @@ class BUA_User_List
                 break;
 
             case 'expired':
+                // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- Admin-side status filter; the usermeta table is indexed on meta_key.
                 $args['meta_query'][] = array(
                     'relation' => 'AND',
                     array(

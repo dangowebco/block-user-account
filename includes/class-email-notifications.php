@@ -28,6 +28,26 @@ class BUA_Email_Notifications
     }
 
     /**
+     * Build a "From:" header value safe against header injection.
+     *
+     * @return string Sanitized From header.
+     */
+    private function get_from_header()
+    {
+        $from_email = sanitize_email(get_option('admin_email'));
+        $from_name  = get_bloginfo('name');
+
+        // Strip line breaks and other control characters from the display name.
+        $from_name = trim(preg_replace('/[\r\n\t\x00-\x1f]/', '', (string) $from_name));
+
+        if (!$from_email) {
+            return '';
+        }
+
+        return 'From: ' . $from_name . ' <' . $from_email . '>';
+    }
+
+    /**
      * Send notification to user when their account is blocked
      *
      * @param int    $user_id Blocked user ID
@@ -44,7 +64,7 @@ class BUA_Email_Notifications
         }
 
         $user = get_userdata($user_id);
-        if (!$user) {
+        if (!$user || !$user->user_email) {
             return;
         }
 
@@ -66,10 +86,12 @@ class BUA_Email_Notifications
             'expiry_date'    => get_user_meta($user_id, 'block_expiry_date', true)
         ));
 
-        $headers = array(
-            'Content-Type: text/html; charset=UTF-8',
-            'From: ' . get_bloginfo('name') . ' <' . get_option('admin_email') . '>'
-        );
+        $headers = array('Content-Type: text/html; charset=UTF-8');
+
+        $from_header = $this->get_from_header();
+        if ($from_header) {
+            $headers[] = $from_header;
+        }
 
         wp_mail($to, $subject, $message, $headers);
 
@@ -92,7 +114,7 @@ class BUA_Email_Notifications
         }
 
         $user = get_userdata($user_id);
-        if (!$user) {
+        if (!$user || !$user->user_email) {
             return;
         }
 
@@ -112,10 +134,12 @@ class BUA_Email_Notifications
             'login_url'   => wp_login_url()
         ));
 
-        $headers = array(
-            'Content-Type: text/html; charset=UTF-8',
-            'From: ' . get_bloginfo('name') . ' <' . get_option('admin_email') . '>'
-        );
+        $headers = array('Content-Type: text/html; charset=UTF-8');
+
+        $from_header = $this->get_from_header();
+        if ($from_header) {
+            $headers[] = $from_header;
+        }
 
         wp_mail($to, $subject, $message, $headers);
 
@@ -134,11 +158,11 @@ class BUA_Email_Notifications
             return;
         }
 
-        $admin_email = get_option('admin_email');
+        $admin_email = sanitize_email(get_option('admin_email'));
         $user = get_userdata($user_id);
         $admin = get_userdata(get_current_user_id());
 
-        if (!$user) {
+        if (!$user || !$admin_email) {
             return;
         }
 
@@ -278,11 +302,11 @@ class BUA_Email_Notifications
             return;
         }
 
-        $admin_email = get_option('admin_email');
+        $admin_email = sanitize_email(get_option('admin_email'));
         $user = get_userdata($user_id);
         $admin = get_userdata(get_current_user_id());
 
-        if (!$user) {
+        if (!$user || !$admin_email) {
             return;
         }
 

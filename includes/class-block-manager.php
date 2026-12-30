@@ -50,7 +50,7 @@ class BUA_Block_Manager
         }
 
         if (!empty($reason)) {
-            update_user_meta($user_id, 'user_status_message', sanitize_textarea_field($reason));
+            update_user_meta($user_id, 'user_status_message', wp_kses_post($reason));
         }
 
         if (!empty($expiry)) {
@@ -110,7 +110,7 @@ class BUA_Block_Manager
      */
     public function enqueue_admin_assets($hook)
     {
-        if (!in_array($hook, array('users.php'))) {
+        if (!in_array($hook, array('users.php'), true)) {
             return;
         }
 
@@ -125,12 +125,21 @@ class BUA_Block_Manager
         wp_localize_script('bua-admin-script', 'buaData', array(
             'ajax_url' => admin_url('admin-ajax.php'),
             'nonce'    => wp_create_nonce('bua_ajax_toggle'),
+            'icons'    => array(
+                'blocked' => BUA_Icons::get('lock', array('size' => 14)),
+                'active'  => BUA_Icons::get('check', array('size' => 14)),
+            ),
             'i18n'     => array(
                 'confirm_block'   => __('Are you sure you want to block this user?', 'block-user-account'),
                 'confirm_unblock' => __('Are you sure you want to unblock this user?', 'block-user-account'),
                 'error'           => __('An error occurred. Please try again.', 'block-user-account'),
                 'success_block'   => __('User blocked successfully.', 'block-user-account'),
                 'success_unblock' => __('User unblocked successfully.', 'block-user-account'),
+                'blocked'         => __('Blocked', 'block-user-account'),
+                'active'          => __('Active', 'block-user-account'),
+                'permanent'       => __('Permanent', 'block-user-account'),
+                'no_reason'       => __('No reason provided', 'block-user-account'),
+                'processing'      => __('Processing...', 'block-user-account'),
             )
         ));
     }
@@ -140,8 +149,8 @@ class BUA_Block_Manager
      */
     public function ajax_toggle_user_status()
     {
-        $nonce = isset($_POST['nonce']) ? $_POST['nonce'] : '';
-        $user_id = isset($_POST['user_id']) ? intval($_POST['user_id']) : 0;
+        $nonce = isset($_POST['nonce']) ? sanitize_text_field(wp_unslash($_POST['nonce'])) : '';
+        $user_id = isset($_POST['user_id']) ? absint($_POST['user_id']) : 0;
 
         if (
             !wp_verify_nonce($nonce, 'bua_ajax_toggle') &&
@@ -154,7 +163,7 @@ class BUA_Block_Manager
             wp_send_json_error(__('Permission denied.', 'block-user-account'));
         }
 
-        $action = isset($_POST['toggle_action']) ? sanitize_text_field($_POST['toggle_action']) : '';
+        $action = isset($_POST['toggle_action']) ? sanitize_key(wp_unslash($_POST['toggle_action'])) : '';
 
         if (!$user_id) {
             wp_send_json_error(__('Invalid user ID.', 'block-user-account'));
@@ -191,7 +200,8 @@ class BUA_Block_Manager
     public function display_admin_notices()
     {
         $screen = get_current_screen();
-        if ($screen->id !== 'users') {
+
+        if (!$screen || $screen->id !== 'users') {
             return;
         }
 
@@ -205,8 +215,10 @@ class BUA_Block_Manager
         );
 
         foreach ($notices as $param => $message) {
+            // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only result notice rendered after a nonce-protected bulk action; the value is cast to an integer below.
             if (isset($_GET[$param])) {
-                $count = intval($_GET[$param]);
+                // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- The value is cast to an integer.
+                $count = isset($_GET[$param]) ? absint(wp_unslash($_GET[$param])) : 0;
                 printf(
                     '<div class="notice notice-success is-dismissible"><p>%s</p></div>',
                     esc_html(sprintf($message, $count))

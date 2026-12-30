@@ -22,7 +22,12 @@ class BUA_Authentication
     {
         add_filter('authenticate', array($this, 'check_user_status'), 99, 2);
         add_filter('wp_authenticate_user', array($this, 'validate_blocked_user'), 10, 2);
+        // Cover authentication integrations that set the current user or auth cookie directly.
+        add_filter('determine_current_user', array($this, 'filter_current_user'), 99, 1);
+        add_filter('send_auth_cookies', array($this, 'prevent_blocked_auth_cookies'), 99, 6);
+        add_action('set_current_user', array($this, 'enforce_blocked_current_user'), 99);
         add_action('wp_login_failed', array($this, 'log_failed_attempt'));
+        add_action('wp_login_failed', array($this, 'redirect_blocked_login'), 20, 2);
         add_action('wp_login', array($this, 'log_successful_login'), 10, 2);
 
         add_filter('login_errors', array($this, 'customize_login_errors'));
@@ -57,7 +62,7 @@ class BUA_Authentication
 
         $expiry = get_user_meta($userinfo->ID, 'block_expiry_date', true);
 
-        if ($expiry && strtotime($expiry) < time()) {
+        if ($expiry && strtotime($expiry) < current_time('timestamp')) {
             $this->auto_unblock_user($userinfo->ID);
             return $user;
         }
@@ -65,6 +70,115 @@ class BUA_Authentication
         $message = $this->get_block_message($userinfo->ID);
 
         return new WP_Error('account_disabled', $message);
+    }
+
+    /**
+     * Prevent blocked accounts from being recognized as the current user.
+     * This can cover third-party integrations that resolve users through the
+     * WordPress current-user API instead of the standard password flow.
+     *
+     * @param int|false $user_id Resolved user ID.
+     * @return int|false
+     */
+    public function filter_current_user($user_id)
+    {
+        $user_id = absint($user_id);
+        if (!$user_id || !$this->is_user_blocked_for_auth($user_id)) {
+            return $user_id;
+        }
+
+        return 0;
+    }
+
+    /**
+     * Prevent WordPress authentication cookies from being issued to blocked users.
+     *
+     * @param bool   $send Whether cookies should be sent.
+     * @param int    $expire Cookie expiry.
+     * @param int    $expiration Cookie expiration.
+     * @param int    $user_id User ID.
+     * @param string $scheme Cookie scheme.
+     * @param string $token Session token.
+     * @return bool
+     */
+    public function prevent_blocked_auth_cookies($send, $expire, $expiration, $user_id, $scheme, $token)
+    {
+        if (!$send || !$user_id) {
+            return $send;
+        }
+
+        return $this->is_user_blocked_for_auth($user_id) ? false : $send;
+    }
+
+    /**
+     * Immediately clear a current-user context if an integration sets a blocked account directly.
+     *
+     * @return void
+     */
+    public function enforce_blocked_current_user()
+    {
+        $user_id = get_current_user_id();
+        if (!$user_id || !$this->is_user_blocked_for_auth($user_id)) {
+            return;
+        }
+
+        // wp_logout() also clears WordPress auth cookies and resets the current user.
+        wp_logout();
+        BUA_Logger::log($user_id, 'blocked_login_attempt');
+    }
+
+    /**
+     * Redirect blocked users after a failed attempt through the standard WordPress login form.
+     *
+     * @param string   $username Submitted username or email.
+     * @param WP_Error $error Authentication error.
+     * @return void
+     */
+    public function redirect_blocked_login($username, $error = null)
+    {
+        $user = get_user_by('login', $username);
+        if (!$user && is_email($username)) {
+            $user = get_user_by('email', $username);
+        }
+
+        if (!$user || !$this->is_user_blocked_for_auth($user->ID)) {
+            return;
+        }
+
+        $redirect_url = trim((string) get_option('bua_block_redirect_url', ''));
+        if (!$redirect_url) {
+            return;
+        }
+
+        // Only allow safe redirects to this site (or explicitly allowed WordPress hosts).
+        $redirect_url = wp_validate_redirect($redirect_url, '');
+        if (!$redirect_url) {
+            return;
+        }
+
+        wp_safe_redirect($redirect_url);
+        exit;
+    }
+
+    /**
+     * Check whether an account is currently blocked, automatically clearing expired blocks.
+     *
+     * @param int $user_id User ID.
+     * @return bool
+     */
+    private function is_user_blocked_for_auth($user_id)
+    {
+        if (get_user_meta($user_id, 'user_status', true) !== 'deactive') {
+            return false;
+        }
+
+        $expiry = get_user_meta($user_id, 'block_expiry_date', true);
+        if ($expiry && strtotime($expiry) < current_time('timestamp')) {
+            $this->auto_unblock_user($user_id);
+            return false;
+        }
+
+        return true;
     }
 
     /**
@@ -166,7 +280,18 @@ class BUA_Authentication
      */
     public function log_successful_login($username, $user)
     {
-        BUA_Logger::log($user->ID, 'successful_login');
+        // Some third-party authentication flows may fire wp_login even when
+        // they bypass the standard authenticate filters. Do not leave such a
+        // user authenticated for the remainder of the request.
+        if ($user instanceof WP_User && $this->is_user_blocked_for_auth($user->ID)) {
+            wp_logout();
+            BUA_Logger::log($user->ID, 'blocked_login_attempt');
+            return;
+        }
+
+        if ($user instanceof WP_User) {
+            BUA_Logger::log($user->ID, 'successful_login');
+        }
     }
 
     /**
@@ -186,7 +311,7 @@ class BUA_Authentication
         $codes = $wp_error->get_error_codes();
 
         if (in_array('account_disabled', $codes)) {
-            return $wp_error->get_error_message('account_disabled');
+            return wp_kses_post($wp_error->get_error_message('account_disabled'));
         }
 
         return $errors;
@@ -200,9 +325,10 @@ class BUA_Authentication
      */
     public function add_login_message($message)
     {
-        if (isset($_GET['bua_unblocked']) && $_GET['bua_unblocked'] === '1') {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only display flag on the login screen; no sensitive action is performed.
+        if (isset($_GET['bua_unblocked']) && sanitize_key(wp_unslash($_GET['bua_unblocked'])) === '1') {
             $message .= '<p class="message bua-login-message">';
-            $message .= __('Your account has been unblocked. You can now login.', 'block-user-account');
+            $message .= esc_html__('Your account has been unblocked. You can now login.', 'block-user-account');
             $message .= '</p>';
         }
 
@@ -237,7 +363,7 @@ class BUA_Authentication
 
         if ($user_id && get_user_meta($user_id, 'user_status', true) === 'deactive') {
             wp_logout();
-            wp_redirect(wp_login_url());
+            wp_safe_redirect(wp_login_url());
             exit;
         }
     }
@@ -264,7 +390,7 @@ class BUA_Authentication
         if (get_user_meta($user_id, 'user_status', true) === 'deactive') {
             // Check for auto-unblock
             $expiry = get_user_meta($user_id, 'block_expiry_date', true);
-            if ($expiry && strtotime($expiry) < time()) {
+            if ($expiry && strtotime($expiry) < current_time('timestamp')) {
                 $this->auto_unblock_user($user_id);
                 return $result;
             }

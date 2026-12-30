@@ -65,10 +65,18 @@ class BUA_Bulk_Actions
         $skipped         = 0;
         $errors          = array();
 
+        // Expiry values are stored as site-local time strings, so generate
+        // them with current_time() to stay consistent with profile blocks.
+        $expiry_formats = array(
+            'bua_block_30_days' => 30 * DAY_IN_SECONDS,
+            'bua_block_7_days'  => 7 * DAY_IN_SECONDS,
+            'bua_block_1_day'   => 1 * DAY_IN_SECONDS,
+        );
+
         switch ($action) {
             case 'bua_block_permanent':
                 foreach ($user_ids as $user_id) {
-                    if ($user_id == $current_user_id) {
+                    if ((int) $user_id === $current_user_id) {
                         $skipped++;
                         continue;
                     }
@@ -84,48 +92,12 @@ class BUA_Bulk_Actions
                 break;
 
             case 'bua_block_30_days':
-                $expiry = gmdate('Y-m-d\TH:i', strtotime('+30 days'));
-
-                foreach ($user_ids as $user_id) {
-                    if ($user_id == $current_user_id) {
-                        $skipped++;
-                        continue;
-                    }
-
-                    if ($this->block_user($user_id, $expiry)) {
-                        $processed++;
-                    } else {
-                        $errors[] = $user_id;
-                    }
-                }
-
-                $redirect_to = add_query_arg('bua_bulk_result', 'temp30_blocked', $redirect_to);
-                break;
-
             case 'bua_block_7_days':
-                $expiry = gmdate('Y-m-d\TH:i', strtotime('+7 days'));
-
-                foreach ($user_ids as $user_id) {
-                    if ($user_id == $current_user_id) {
-                        $skipped++;
-                        continue;
-                    }
-
-                    if ($this->block_user($user_id, $expiry)) {
-                        $processed++;
-                    } else {
-                        $errors[] = $user_id;
-                    }
-                }
-
-                $redirect_to = add_query_arg('bua_bulk_result', 'temp7_blocked', $redirect_to);
-                break;
-
             case 'bua_block_1_day':
-                $expiry = gmdate('Y-m-d\TH:i', strtotime('+1 day'));
+                $expiry = gmdate('Y-m-d\TH:i', current_time('timestamp') + $expiry_formats[$action]);
 
                 foreach ($user_ids as $user_id) {
-                    if ($user_id == $current_user_id) {
+                    if ((int) $user_id === $current_user_id) {
                         $skipped++;
                         continue;
                     }
@@ -137,7 +109,8 @@ class BUA_Bulk_Actions
                     }
                 }
 
-                $redirect_to = add_query_arg('bua_bulk_result', 'temp1_blocked', $redirect_to);
+                $result_key = 'bua_block_30_days' === $action ? 'temp30_blocked' : ('bua_block_7_days' === $action ? 'temp7_blocked' : 'temp1_blocked');
+                $redirect_to = add_query_arg('bua_bulk_result', $result_key, $redirect_to);
                 break;
 
             case 'bua_unblock_users':
@@ -255,18 +228,23 @@ class BUA_Bulk_Actions
     {
         $screen = get_current_screen();
 
-        if ($screen->id !== 'users') {
+        if (!$screen || $screen->id !== 'users') {
             return;
         }
 
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only result notice rendered after a nonce-protected bulk action.
         if (!isset($_GET['bua_bulk_result'])) {
             return;
         }
 
-        $result     = sanitize_text_field($_GET['bua_bulk_result']);
-        $processed  = isset($_GET['bua_processed']) ? intval($_GET['bua_processed']) : 0;
-        $skipped    = isset($_GET['bua_skipped']) ? intval($_GET['bua_skipped']) : 0;
-        $errors     = isset($_GET['bua_errors']) ? intval($_GET['bua_errors']) : 0;
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only result notice after a nonce-protected bulk action.
+        $result     = isset($_GET['bua_bulk_result']) ? sanitize_key(wp_unslash($_GET['bua_bulk_result'])) : '';
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only result notice after a nonce-protected bulk action.
+        $processed  = isset($_GET['bua_processed']) ? absint(wp_unslash($_GET['bua_processed'])) : 0;
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only result notice after a nonce-protected bulk action.
+        $skipped    = isset($_GET['bua_skipped']) ? absint(wp_unslash($_GET['bua_skipped'])) : 0;
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only result notice after a nonce-protected bulk action.
+        $errors     = isset($_GET['bua_errors']) ? absint(wp_unslash($_GET['bua_errors'])) : 0;
 
         $messages = array(
             /* translators: %d: number of users. */
@@ -446,13 +424,13 @@ class BUA_Bulk_Actions
                 $date = gmdate('Y-m-d');
                 break;
             case 'week':
-                $date = gmdate('Y-m-d', strtotime('-7 days'));
+                $date = gmdate('Y-m-d', time() - 7 * DAY_IN_SECONDS);
                 break;
             case 'month':
-                $date = gmdate('Y-m-d', strtotime('-30 days'));
+                $date = gmdate('Y-m-d', time() - 30 * DAY_IN_SECONDS);
                 break;
             default:
-                $date = gmdate('Y-m-d', strtotime('-30 days'));
+                $date = gmdate('Y-m-d', time() - 30 * DAY_IN_SECONDS);
         }
 
         $stats = array(
@@ -461,18 +439,16 @@ class BUA_Bulk_Actions
             'average_per_bulk'    => 0
         );
 
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom plugin table (no core cache API); the table name is $wpdb-derived/static.
         $total_bulk_blocks = $wpdb->get_var($wpdb->prepare(
-            "SELECT COUNT(*) FROM $table_name 
-             WHERE action IN ('bulk_permanent_blocked', 'bulk_temp_blocked') 
-             AND timestamp >= %s",
+            "SELECT COUNT(*) FROM $table_name WHERE action IN ('bulk_permanent_blocked', 'bulk_temp_blocked') AND timestamp >= %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is $wpdb-derived/static; the date is bound via $wpdb->prepare().
             $date
         ));
         $stats['total_bulk_blocks'] = intval($total_bulk_blocks);
 
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, PluginCheck.Security.DirectDB.UnescapedDBParameter -- Custom plugin table (no core cache API); the table name is $wpdb-derived/static.
         $total_bulk_unblocks = $wpdb->get_var($wpdb->prepare(
-            "SELECT COUNT(*) FROM $table_name 
-             WHERE action = 'bulk_unblocked' 
-             AND timestamp >= %s",
+            "SELECT COUNT(*) FROM $table_name WHERE action = 'bulk_unblocked' AND timestamp >= %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Table name is $wpdb-derived/static; the date is bound via $wpdb->prepare().
             $date
         ));
         $stats['total_bulk_unblocks'] = intval($total_bulk_unblocks);
