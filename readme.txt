@@ -249,14 +249,12 @@ Plugin settings and additional management tools are available under 'Settings > 
 
 == Screenshots ==
 
-1. WordPress users list with blocking status columns and quick actions.
-2. User profile page with account blocking settings and toggle switch.
-3. WordPress login page displaying the error message for permanently blocked users.
-4. WordPress login page displaying the error message for temporarily blocked users.
-5. Dashboard widget showing blocked users and expiring restrictions.
-6. General plugin settings and configuration options.
-7. Email notification and message customization settings.
-8. Activity logs, statistics, and additional plugin tools.
+1. Settings Page.
+2. Tools Page.
+3. Activity log page.
+4. WordPress login page displaying the error message for permanently blocked users.
+5. WordPress Register page displaying the error message for permanently blocked emails.
+6. User profile page with account blocking settings and toggle switch.
 
 == Changelog ==
 
@@ -280,12 +278,6 @@ Plugin settings and additional management tools are available under 'Settings > 
 * Security hardening (Patchstack report): the bulk-result notice in assets/js/admin-script.js now coerces the bua_processed URL parameter with parseInt() and skips non-numeric values, and showNotice() builds the notice with DOM methods and inserts the message via .text() instead of an HTML string. This removes the unauthenticated reflected DOM XSS vector on wp-admin/users.php. The tab-hash selector in admin-settings.js was hardened as well.
 * Code quality and security hardening pass: comprehensive output escaping (esc_html, esc_attr, esc_url), nonce verification on AJAX and tool actions, input sanitization, and Plugin Check compliance fixes.
 
-= 2.0.2 =
-* Improved user interface.
-
-= 2.0.1 =
-* Fixed REST API authentication bypass for blocked users (security fix).
-
 = 2.0.0 =
 * Complete plugin rewrite with an object-oriented architecture.
 * Added temporary user blocking with expiration dates.
@@ -302,12 +294,15 @@ Plugin settings and additional management tools are available under 'Settings > 
 * Improved security with nonce verification.
 
 = 1.4 =
-* Fixed login authentication issues.
-* Improved toggle switch design.
+* Improved compatibility with WordPress 6.8
 
 = 1.3 =
-* Added bulk user actions.
-* Added user status columns.
+* ADD Bulk Actions
+* Add Text input for block reasen to users edit page AND replace it with default login error
+* Add Block reasen Column to users table
+* ADD Block user with email
+* ADD disable/enable Message filed when Status to change.
+* Fix self blocking
 
 = 1.0 =
 * Initial release.
